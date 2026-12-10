@@ -17,6 +17,7 @@
 
 package com.illusivesoulworks.polymorph.common.crafting;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.api.PolymorphApi;
 import com.illusivesoulworks.polymorph.api.common.capability.IBlockEntityRecipeData;
 import com.illusivesoulworks.polymorph.api.common.capability.IPlayerRecipeData;
@@ -98,6 +99,10 @@ public class RecipeSelection {
     if (pOpt.isPresent()) {
       return pOpt.map(recipeData -> recipeData.getRecipe(type, inventory, level, recipes))
           .orElse(Optional.empty());
+    } else if (PolymorphServerConfig.isConflictsOnly(level.isClientSide())) {
+      // The caller's list comes from vanilla's own lookup (smithing takes its first entry).
+      return recipes.isEmpty() ? getDefaultRecipe(type, inventory, level)
+          : Optional.of(recipes.get(0));
     } else {
       return level.getRecipeManager().getRecipesFor(type, inventory, level).stream()
           .findFirst();

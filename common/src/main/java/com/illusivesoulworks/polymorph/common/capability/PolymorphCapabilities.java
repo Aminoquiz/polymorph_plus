@@ -17,6 +17,7 @@
 
 package com.illusivesoulworks.polymorph.common.capability;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.api.common.capability.IBlockEntityRecipeData;
 import com.illusivesoulworks.polymorph.api.common.capability.IPlayerRecipeData;
 import com.illusivesoulworks.polymorph.api.common.capability.IStackRecipeData;
@@ -24,19 +25,38 @@ import com.illusivesoulworks.polymorph.platform.Services;
 import java.util.Optional;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+/**
+ * Empty in conflicts-only mode, which every caller already treats as "no Polymorph+ data" and
+ * answers with the vanilla recipe.
+ */
 public class PolymorphCapabilities {
 
   public static Optional<? extends IPlayerRecipeData> getRecipeData(Player player) {
+
+    if (PolymorphServerConfig.isConflictsOnly(player.level().isClientSide())) {
+      return Optional.empty();
+    }
     return Services.PLATFORM.getRecipeData(player);
   }
 
   public static Optional<? extends IBlockEntityRecipeData> getRecipeData(BlockEntity blockEntity) {
+    Level level = blockEntity.getLevel();
+
+    if (PolymorphServerConfig.isConflictsOnly(level != null && level.isClientSide())) {
+      return Optional.empty();
+    }
     return Services.PLATFORM.getRecipeData(blockEntity);
   }
 
   public static Optional<? extends IStackRecipeData> getRecipeData(ItemStack stack) {
+
+    if (PolymorphServerConfig.isConflictsOnly(false)
+        || PolymorphServerConfig.isConflictsOnly(true)) {
+      return Optional.empty();
+    }
     return Services.PLATFORM.getRecipeData(stack);
   }
 }

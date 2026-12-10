@@ -17,6 +17,7 @@
 
 package com.illusivesoulworks.polymorph.client;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.api.client.base.ITickingRecipesWidget;
 import com.illusivesoulworks.polymorph.client.recipe.RecipesWidget;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -43,6 +44,7 @@ public class PolymorphClientEvents {
   // A server without Polymorph+ never sends a pack list, so the last world's list must go.
   public static void clearPackPriority() {
     RecipePriority.setClientPackNamespaces(List.of());
+    PolymorphServerConfig.setClientConflictsOnly(false);
   }
 
   public static void tick() {

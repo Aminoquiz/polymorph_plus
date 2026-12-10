@@ -52,7 +52,7 @@ public class PolymorphForgePacketDistributor implements IPolymorphPacketDistribu
   @Override
   public void sendPackPriorityS2C(ServerPlayer player, List<String> namespaces) {
     PolymorphForgeNetwork.get().send(PacketDistributor.PLAYER.with(() -> player),
-        new SPacketPackPriority(namespaces));
+        new SPacketPackPriority(namespaces, PolymorphServerConfig.isConflictsOnly()));
   }
 
   @Override

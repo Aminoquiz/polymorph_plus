@@ -44,7 +44,7 @@ public interface IRecipeData<E> {
   void setSelectedRecipe(@Nonnull Recipe<?> recipe);
 
   /**
-   * Defaults are no-ops so third-party implementations keep compiling.
+   * The default does nothing, so existing implementations still compile.
    */
   default void setSelectedRecipeId(ResourceLocation id) {
   }

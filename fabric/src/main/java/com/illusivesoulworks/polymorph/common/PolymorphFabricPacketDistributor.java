@@ -61,7 +61,7 @@ public class PolymorphFabricPacketDistributor implements IPolymorphPacketDistrib
 
     if (ServerPlayNetworking.canSend(player, PolymorphFabricNetwork.PACK_PRIORITY)) {
       FriendlyByteBuf buf = PacketByteBufs.create();
-      SPacketPackPriority.encode(new SPacketPackPriority(namespaces), buf);
+      SPacketPackPriority.encode(new SPacketPackPriority(namespaces, PolymorphServerConfig.isConflictsOnly()), buf);
       ServerPlayNetworking.send(player, PolymorphFabricNetwork.PACK_PRIORITY, buf);
     }
   }

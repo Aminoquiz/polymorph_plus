@@ -7,13 +7,14 @@
 
 package com.illusivesoulworks.polymorph.common.network.server;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.common.priority.RecipePriority;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.FriendlyByteBuf;
 
 /** Pushes the datapack namespace priority list so the client ranks conflicts like the server. */
-public record SPacketPackPriority(List<String> namespaces) {
+public record SPacketPackPriority(List<String> namespaces, boolean conflictsOnly) {
 
   public static final int MAX_ENTRIES = 256;
   public static final int MAX_LENGTH = 64;
@@ -25,6 +26,7 @@ public record SPacketPackPriority(List<String> namespaces) {
     for (int i = 0; i < size; i++) {
       buffer.writeUtf(packet.namespaces.get(i), MAX_LENGTH);
     }
+    buffer.writeBoolean(packet.conflictsOnly);
   }
 
   public static SPacketPackPriority decode(FriendlyByteBuf buffer) {
@@ -38,10 +40,11 @@ public record SPacketPackPriority(List<String> namespaces) {
     for (int i = 0; i < size; i++) {
       list.add(buffer.readUtf(MAX_LENGTH));
     }
-    return new SPacketPackPriority(list);
+    return new SPacketPackPriority(list, buffer.readBoolean());
   }
 
   public static void handle(SPacketPackPriority packet) {
     RecipePriority.setClientPackNamespaces(packet.namespaces);
+    PolymorphServerConfig.setClientConflictsOnly(packet.conflictsOnly);
   }
 }

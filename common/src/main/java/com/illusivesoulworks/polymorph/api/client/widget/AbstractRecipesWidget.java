@@ -88,7 +88,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
     }
   }
 
-  // Gated on shift AND the 16x16 result slot so plain scrolling and sorting mods are untouched.
+  // Needs shift and the pointer on the 16x16 result slot, so other scroll handlers keep working.
   private boolean isOverOutputSlot(double mouseX, double mouseY) {
     Slot slot = this.getOutputSlot();
 
@@ -132,7 +132,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
     int next = current < 0 ? (step > 0 ? 0 : outputs.size() - 1)
         : Math.floorMod(current + step, outputs.size());
     ResourceLocation target = outputs.get(next).getResourceLocation();
-    // Highlighted locally first for immediate feedback; the server echoes the same selection.
+    // The server echoes the same selection back.
     this.highlightRecipe(target);
     this.selectionWidget.scrollIntoView(target);
     this.selectRecipe(target);
@@ -199,7 +199,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
   @Override
   public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float renderPartialTicks) {
 
-    // initChildWidgets can be abandoned partway on an unknown screen: degrade, do not crash.
+    // initChildWidgets stops partway when an unknown screen throws while being measured.
     if (this.selectionWidget == null || this.openButton == null) {
       return;
     }

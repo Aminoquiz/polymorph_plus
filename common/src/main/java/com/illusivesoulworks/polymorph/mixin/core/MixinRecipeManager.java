@@ -17,6 +17,7 @@
 
 package com.illusivesoulworks.polymorph.mixin.core;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.api.PolymorphApi;
 import com.illusivesoulworks.polymorph.api.common.base.IRecipeContext;
 import com.illusivesoulworks.polymorph.common.crafting.RecipeSelection;
@@ -51,6 +52,9 @@ public class MixinRecipeManager implements IRecipeContext {
       RecipeType<T> recipeType, C inventory, Level level, ResourceLocation resourceLocation,
       CallbackInfoReturnable<Optional<Pair<ResourceLocation, T>>> cb) {
 
+    if (PolymorphServerConfig.isConflictsOnly(level.isClientSide())) {
+      return;
+    }
     BlockEntity blockEntity = this.polymorph$blockEntity(inventory, level);
 
     if (blockEntity != null) {
@@ -66,6 +70,9 @@ public class MixinRecipeManager implements IRecipeContext {
   private <C extends Container, T extends Recipe<C>> void polymorph$getRecipe(
       RecipeType<T> recipeType, C inventory, Level level, CallbackInfoReturnable<Optional<T>> cb) {
 
+    if (PolymorphServerConfig.isConflictsOnly(level.isClientSide())) {
+      return;
+    }
     BlockEntity blockEntity = this.polymorph$blockEntity(inventory, level);
 
     if (blockEntity != null) {

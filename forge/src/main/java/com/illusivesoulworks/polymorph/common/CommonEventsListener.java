@@ -94,6 +94,16 @@ public class CommonEventsListener {
   }
 
   @SubscribeEvent
+  public void playerClone(final PlayerEvent.Clone evt) {
+    Player original = evt.getOriginal();
+    original.reviveCaps();
+    original.getCapability(PolymorphForgeCapabilities.PLAYER_RECIPE_DATA).ifPresent(
+        oldData -> evt.getEntity().getCapability(PolymorphForgeCapabilities.PLAYER_RECIPE_DATA)
+            .ifPresent(newData -> newData.readNBT(oldData.writeNBT())));
+    original.invalidateCaps();
+  }
+
+  @SubscribeEvent
   public void playerLoggedOut(final PlayerEvent.PlayerLoggedOutEvent evt) {
 
     if (evt.getEntity() instanceof ServerPlayer serverPlayer) {
