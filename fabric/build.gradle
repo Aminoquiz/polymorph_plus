@@ -10,31 +10,15 @@ plugins {
     id 'dev.architectury.loom-no-remap'
 }
 
-repositories {
-    maven {
-        name = 'Ladysnake Mods'
-        url = 'https://maven.ladysnake.org/releases'
-    }
-}
-
 dependencies {
-    compileOnly "mezz.jei:jei-26.3-common-api:${jei_version}"
-    compileOnly("dev.dryaides:minuit-fabric-26.3:${minuit_version}") { transitive = false }
+    compileOnly "mezz.jei:jei-26.4-common-api:${jei_version}"
+    compileOnly("dev.dryaides:minuit-fabric-26.4:${minuit_version}") { transitive = false }
     // -no-remap variant: no mappings configuration; mod* prefixes replaced by plain ones.
     minecraft "com.mojang:minecraft:${minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
     implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.1'
-
-    api "org.ladysnake.cardinal-components-api:cardinal-components-base:${cca_version}"
-    api "org.ladysnake.cardinal-components-api:cardinal-components-entity:${cca_version}"
-    api "org.ladysnake.cardinal-components-api:cardinal-components-block:${cca_version}"
-
-    // Bundle CCA into the output jar so users don't need to install it separately.
-    include "org.ladysnake.cardinal-components-api:cardinal-components-base:${cca_version}"
-    include "org.ladysnake.cardinal-components-api:cardinal-components-entity:${cca_version}"
-    include "org.ladysnake.cardinal-components-api:cardinal-components-block:${cca_version}"
 
     // Integration compileOnly deps (JEI / EMI / REI / QuickBench) intentionally omitted
     // until those mods publish 26.1.2 Fabric builds. The integration sources are excluded

@@ -26,6 +26,7 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -173,7 +174,7 @@ public class CampfireRecipeData extends AbstractBlockEntityRecipeData<CampfireBl
   }
 
   @Override
-  public void readNBT(HolderLookup.Provider provider, CompoundTag compoundTag) {
+  public void readNBT(HolderGetter.Provider provider, CompoundTag compoundTag) {
     super.readNBT(provider, compoundTag);
     ListTag picks = compoundTag.getListOrEmpty("SlotPicks");
 

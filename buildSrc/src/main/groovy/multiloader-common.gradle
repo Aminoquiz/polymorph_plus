@@ -45,6 +45,10 @@ repositories {
             url = file(findProperty('dryaides_local_maven')).toURI()
         }
     }
+    dryaidesRepos << flatDir {
+        name = 'DryaidesLibs'
+        dirs rootProject.file('libs')
+    }
     dryaidesRepos << maven {
         name = 'Dryaides'
         url = 'https://maven.dryaides.com/releases'

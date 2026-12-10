@@ -21,10 +21,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
-/**
- * MC 26.1 fork. RecipeHolder.id() returns {@code ResourceKey<Recipe<?>>} — unwrap with
- * {@code identifier()} before handing the recipe id to the network payload.
- */
 public record CPacketBlockEntityListener(boolean add) implements CustomPacketPayload {
 
   public static final Type<CPacketBlockEntityListener> TYPE =

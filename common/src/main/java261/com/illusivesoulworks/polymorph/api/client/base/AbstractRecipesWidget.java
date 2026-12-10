@@ -84,7 +84,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
     this.openButton = new OpenSelectionButton(this.containerScreen, bx, by,
         this.getSelectorSprites(),
         clickWidget -> this.selectionWidget.setActive(!this.selectionWidget.isActive()));
-    this.openButton.visible = this.selectionWidget.getOutputWidgets().size() > 1;
+    this.openButton.setVisible(this.selectionWidget.getOutputWidgets().size() > 1);
     this.applyPinState();
   }
 
@@ -97,9 +97,8 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
   }
 
   /**
-   * Shift+scroll on the result slot cycles the conflicting outputs without opening the
-   * selector. Deliberately gated on BOTH the shift modifier and the pointer being inside
-   * the 16x16 result slot, so plain scrolling and inventory-sorting mods are untouched.
+   * True when the pointer is inside the 16x16 result slot, where shift+scroll cycles the
+   * conflicting outputs.
    */
   private boolean isOverOutputSlot(double mouseX, double mouseY) {
     Slot slot = this.getOutputSlot();
@@ -119,7 +118,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
     if (window == null) {
       return false;
     }
-    // MC 26.1 dropped Screen.hasShiftDown(); query GLFW directly instead.
+    // Screen.hasShiftDown() is gone on 26.x.
     return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
         || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
   }
@@ -152,8 +151,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
     int next = current < 0 ? (step > 0 ? 0 : outputs.size() - 1)
         : Math.floorMod(current + step, outputs.size());
     Identifier target = outputs.get(next).getResourceLocation();
-    // Highlight locally first so the feedback is immediate; the server echoes the same
-    // selection back through the recipes-list sync.
+    // The server echoes the same selection back through the recipes-list sync.
     this.highlightRecipe(target);
     this.selectionWidget.scrollIntoView(target);
     this.selectRecipe(target);
@@ -163,7 +161,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
   }
 
   private boolean isOverOpenButton(double mouseX, double mouseY) {
-    return this.openButton != null && this.openButton.visible
+    return this.openButton != null && this.openButton.isVisible()
         && mouseX >= this.openButton.getX() && mouseX < this.openButton.getX() + this.openButton.getWidth()
         && mouseY >= this.openButton.getY() && mouseY < this.openButton.getY() + this.openButton.getHeight();
   }
@@ -217,7 +215,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
     }
     SortedSet<IRecipePair> sorted = new TreeSet<>(recipesList);
     this.selectionWidget.setRecipeList(sorted);
-    this.openButton.visible = recipesList.size() > 1;
+    this.openButton.setVisible(recipesList.size() > 1);
 
     if (selected != null) {
       this.highlightRecipe(selected);
@@ -229,16 +227,15 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
   public void render(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY,
                      float renderPartialTicks) {
 
-    // initChildWidgets can be abandoned partway through if a screen it does not know about
-    // throws while being measured. Degrade to no selector rather than crashing every frame.
+    // initChildWidgets stops partway when an unknown screen throws while being measured.
     if (this.selectionWidget == null || this.openButton == null) {
       return;
     }
     // Some screens move their slots after init (Tom's terminal in its tall layout).
     this.resetWidgetOffsets();
-    this.selectionWidget.extractRenderState(guiGraphics, mouseX, mouseY, renderPartialTicks);
-    this.openButton.extractRenderState(guiGraphics, mouseX, mouseY, renderPartialTicks);
-    if (PolymorphClientConfig.isPinSelector() && this.openButton.visible) {
+    this.selectionWidget.extractRenderState(guiGraphics);
+    this.openButton.extractRenderState(guiGraphics);
+    if (PolymorphClientConfig.isPinSelector() && this.openButton.isVisible()) {
       int bx = this.openButton.getX() + this.openButton.getWidth() - 16;
       int by = this.openButton.getY();
       guiGraphics.fill(bx + 11, by, bx + 16, by + 5,
@@ -247,7 +244,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
           PolymorphLook.ink(PolymorphLook.Ink.PIN_FACE, 0xFFFFD000));
     }
     TutorialOverlay.renderForOpenButton(guiGraphics, this.openButton.getX(),
-        this.openButton.getY(), this.openButton.visible);
+        this.openButton.getY(), this.openButton.isVisible());
     TutorialOverlay.renderForSelector(guiGraphics,
         Services.CLIENT_PLATFORM.getScreenLeft(this.containerScreen) + 16,
         Services.CLIENT_PLATFORM.getScreenTop(this.containerScreen),
@@ -260,8 +257,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
     if (this.selectionWidget == null || this.openButton == null) {
       return false;
     }
-    // The tip tells the player to right-click the arrow to pin the panel, so the button has to
-    // be identified by the codes of the running game: 26.3 renumbered them (0/1 -> 1/3).
+    // 26.3 renumbered the mouse buttons (0/1 to 1/3).
     if (button == MouseButtons.RIGHT && this.isOverOpenButton(mouseX, mouseY)) {
       boolean next = !PolymorphClientConfig.isPinSelector();
       PolymorphClientConfig.setPinSelector(next);
@@ -291,8 +287,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
         TutorialOverlay.onRecipePicked();
         remembered = this.rememberSourceIfShiftHeld();
       }
-      // A plain pick closes the panel, a shift-click does not: it just marked a preference
-      // with a star on the buttons, and closing would hide the only confirmation there is.
+      // A shift-click keeps the panel open so the player sees the star it set.
       if (!pinned && !remembered && !this.selectionWidget.wasLastClickArrow()) {
         this.selectionWidget.setActive(false);
       }
@@ -311,17 +306,9 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
   }
 
   /**
-   * Shift-clicking an output means "always give me this outcome": the recipe's id is moved to
-   * the front of the player preference list and re-uploaded, so this conflict and any other one
-   * offering the same recipe resolve without a click.
-   *
-   * <p>Deliberately per recipe, not per mod. A craft yields a single outcome, so a namespace
-   * rule cannot settle a conflict whose candidates come from the same mod, which is the common
-   * case in a large pack. The namespace list is still consulted, just below this one, and stays
-   * hand-editable for blanket rules.
-   *
-   * <p>Feedback is the star the selector then draws on the winning candidate rather than an
-   * actionbar message, which the open inventory covers.
+   * On shift-click, moves the picked recipe's id to the front of the player's preference list
+   * and uploads it, so every conflict offering that recipe resolves to it. The selector then
+   * draws a star on that candidate.
    */
   private boolean rememberSourceIfShiftHeld() {
 
@@ -334,8 +321,7 @@ public abstract class AbstractRecipesWidget implements IRecipesWidget {
       return false;
     }
 
-    // Only worth a packet when the list actually moved, but the stars are refreshed either
-    // way so a repeat shift-click still shows the player where the preference sits.
+    // The stars refresh even when the list did not move, so a repeat shift-click still shows them.
     if (PolymorphClientConfig.promoteRecipe(picked.toString())) {
       PolymorphApi.getInstance().getNetwork()
           .sendPlayerPriorityC2S(PolymorphClientConfig.getPriorityNamespaces(),

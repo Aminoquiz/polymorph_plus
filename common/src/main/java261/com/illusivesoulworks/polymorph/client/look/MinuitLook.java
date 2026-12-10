@@ -1,12 +1,12 @@
 package com.illusivesoulworks.polymorph.client.look;
 
 import com.illusivesoulworks.polymorph.PolymorphConstants;
-import dev.dryaides.minuit.Draw;
-import dev.dryaides.minuit.FrameStyle;
-import dev.dryaides.minuit.Palette;
-import dev.dryaides.minuit.Shapes;
-import dev.dryaides.minuit.Theme;
-import dev.dryaides.minuit.Themes;
+import dev.dryaides.minuit.draw.Draw;
+import dev.dryaides.minuit.theme.FrameStyle;
+import dev.dryaides.minuit.theme.Palette;
+import dev.dryaides.minuit.draw.Shapes;
+import dev.dryaides.minuit.theme.Theme;
+import dev.dryaides.minuit.theme.Themes;
 import dev.dryaides.minuit.client.GuiDraw;
 import dev.dryaides.minuit.client.ThemeScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

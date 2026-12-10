@@ -32,8 +32,7 @@ public class PlayerRecipesWidget extends AbstractRecipesWidget {
     Player player = Minecraft.getInstance().player;
 
     if (player != null) {
-      // Stored by id: the client has no recipe manager to turn this into a holder, and
-      // resolution only ever needs to compare it against the candidates it already holds.
+      // The client has no recipe manager to turn the id into a holder.
       api.getPlayerRecipeData(player).chooseRecipe(resourceLocation);
     }
     api.getNetwork().sendPlayerRecipeSelectionC2S(resourceLocation);

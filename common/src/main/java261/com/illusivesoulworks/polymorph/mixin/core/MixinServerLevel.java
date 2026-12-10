@@ -25,11 +25,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * MC 26.1 fork. {@code Level} constructor no longer takes {@code Supplier<ProfilerFiller>}
- * (profilers are sourced statically). {@code ServerLevel.recipeAccess()} replaces
- * {@code getRecipeManager()} and returns the concrete {@link RecipeManager} (covariant).
- */
 @Mixin(ServerLevel.class)
 public abstract class MixinServerLevel extends Level {
 
@@ -37,8 +32,8 @@ public abstract class MixinServerLevel extends Level {
                              ResourceKey<Level> $$1,
                              RegistryAccess $$2,
                              Holder<DimensionType> $$3,
-                             boolean $$4, boolean $$5, long $$6, int $$7) {
-    super($$0, $$1, $$2, $$3, $$4, $$5, $$6, $$7);
+                             boolean $$4, int $$5) {
+    super($$0, $$1, $$2, $$3, $$4, $$5);
   }
 
   @Inject(

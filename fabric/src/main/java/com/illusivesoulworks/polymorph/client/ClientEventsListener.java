@@ -46,10 +46,11 @@ public class ClientEventsListener {
             InteractionResult.PASS);
     ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
       PolymorphClientEvents.initScreen(screen);
-      ScreenEvents.afterExtract(screen).register(PolymorphClientEvents::renderIfMissed);
-      // allowMouseClick returns true to ALLOW the click, false to BLOCK. Our mouseClick
-      // returns true when our overlay CONSUMED the click (vanilla should be blocked).
-      // Invert: block vanilla only when consumed; otherwise let the click through.
+      ScreenEvents.afterExtract(screen).register((s, graphics) ->
+          PolymorphClientEvents.renderIfMissed(s, graphics, graphics.mouseX(), graphics.mouseY(),
+              graphics.partialTicks()));
+      // allowMouseClick returns false to block the click; mouseClick returns true when the selector
+      // consumed it.
       ScreenMouseEvents.allowMouseClick(screen).register((s, event) ->
           !PolymorphClientEvents.mouseClick(s, event.x(), event.y(), event.button()));
       ScreenMouseEvents.allowMouseScroll(screen).register((s, mouseX, mouseY, hAmt, vAmt) ->

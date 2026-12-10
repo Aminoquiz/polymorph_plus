@@ -27,11 +27,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 
-/**
- * MC 26.1 fork. {@code RecipeManager.byKey} now takes a {@code ResourceKey<Recipe<?>>};
- * wrap the payload's {@link Identifier} before lookup. {@code Level.getRecipeManager()}
- * is gone — server-side route through {@code ServerLevel.recipeAccess()}.
- */
 public record CPacketPersistentRecipeSelection(Identifier recipe) implements
     CustomPacketPayload {
 
@@ -60,6 +55,7 @@ public record CPacketPersistentRecipeSelection(Identifier recipe) implements
 
       if (recipeData != null) {
         recipeData.selectRecipe(recipe);
+        recipeData.getOwner().setChanged();
         PolymorphIntegrations.selectRecipe(recipeData.getOwner(), container, recipe);
       }
     });

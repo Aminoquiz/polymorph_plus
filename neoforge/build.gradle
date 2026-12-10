@@ -37,6 +37,8 @@ sourceSets.main.java {
     // FastWorkbench 10.x dropped FastBenchUtil entirely; legacy mixin target gone.
     exclude 'com/illusivesoulworks/polymorph/common/integration/fastbench/**'
     exclude 'com/illusivesoulworks/polymorph/mixin/integration/fastbench/**'
+    // No REI build for 26.4 yet.
+    exclude 'com/illusivesoulworks/polymorph/mixin/integration/roughlyenoughitems/**'
 }
 
 // AccessTransformer auto-pickup (FML hardcodes this path).
@@ -62,8 +64,8 @@ tasks.named('jar').configure {
 }
 
 dependencies {
-    compileOnly "mezz.jei:jei-26.3-common-api:${jei_version}"
-    compileOnly("dev.dryaides:minuit-neoforge-26.3:${minuit_version}") { transitive = false }
+    compileOnly "mezz.jei:jei-26.4-common-api:${jei_version}"
+    compileOnly("dev.dryaides:minuit-neoforge-26.4:${minuit_version}") { transitive = false }
     // JEI + REI compile references. No 26.x maven publication yet, so they come from the
     // folder local_mod_jars points at and are skipped when absent.
     def localJars = file(project.findProperty('local_mod_jars') ?: 'local-mod-jars')
@@ -72,7 +74,6 @@ dependencies {
         compileOnly fileTree(dir: localJars, include: ["RoughlyEnoughItems-${minecraft_version}.*.jar"])
     }
 
-    compileOnly fileTree(dir: rootProject.file('../../../external_sources/jars'), include: ["rei/RoughlyEnoughItems-26.3.*.jar"])
     // Extra mods for dev runs. Opt-in: -Pdev_run_mods=<folder of jars>. A dev run does not scan
     // the game directory's mods folder, and 26.x has no additionalRuntimeClasspath.
     def devRunMods = project.findProperty('dev_run_mods')

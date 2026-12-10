@@ -33,6 +33,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.Recipe;
@@ -41,18 +42,12 @@ import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 
-/**
- * MC 26.1 fork. Permission check moved off integer levels to a named permission
- * (COMMANDS_GAMEMASTER == legacy op level 2). RecipeManager.getAllRecipesFor(type) is
- * gone — filter the full recipe collection by recipe type. ServerLevel exposes its
- * recipe manager as {@code recipeAccess()} (covariant return) instead of
- * {@code getRecipeManager()}.
- */
 public class PolymorphCommands {
 
   public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
     LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal("polymorph")
-        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));
+        .requires(Commands.hasPermission(
+            new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)));
     command.then(
         Commands.literal("conflicts").executes(context -> findConflicts(context.getSource())));
     dispatcher.register(command);
@@ -86,8 +81,7 @@ public class PolymorphCommands {
           Files.write(Paths.get(Services.PLATFORM.getGameDir() + "/logs/polymorph-conflicts.log"),
               output, StandardCharsets.UTF_8);
         } catch (IOException e) {
-          // Through the logger, not stdout: a stack trace on stdout does not make it into the
-          // log file players attach to bug reports.
+          // A stack trace on stdout does not reach the log file players attach to reports.
           PolymorphConstants.LOG.error("Failed to write the recipe conflict report", e);
         }
       }

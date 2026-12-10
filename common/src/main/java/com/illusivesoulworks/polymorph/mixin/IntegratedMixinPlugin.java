@@ -46,8 +46,8 @@ public class IntegratedMixinPlugin implements IMixinConfigPlugin, IMixinErrorHan
     return null;
   }
 
-  // Runs while mixin configs are still being prepared: loading any game class here (Services,
-  // PolymorphIntegrations) loads it before other mods' mixins are registered (issue #14).
+  // Runs while mixin configs are still being prepared: loading a game class here (Services,
+  // PolymorphIntegrations) loads it before other mods' mixins are registered.
   @Override
   public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
 
@@ -96,8 +96,8 @@ public class IntegratedMixinPlugin implements IMixinConfigPlugin, IMixinErrorHan
     return false;
   }
 
-  // Traveler's builds that ship their own Polymorph code already resolve through our API; the
-  // built-in hook is only for builds without it (26.3 11.4.x).
+  // Traveler's builds that ship their own Polymorph code already use our API; the built-in hook
+  // is for builds without it (26.3 11.4.x).
   private static boolean hasOwnCompat(String modId) {
     return modId.equals("travelersbackpack") && IntegratedMixinPlugin.class.getClassLoader()
         .getResource("com/tiviacz/travelersbackpack/compat/polymorph/PolymorphCompat.class") != null;

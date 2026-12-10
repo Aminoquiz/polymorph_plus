@@ -18,7 +18,7 @@
 package com.illusivesoulworks.polymorph;
 
 import com.illusivesoulworks.polymorph.common.CommonEventsListener;
-import com.illusivesoulworks.polymorph.common.components.PolymorphFabricComponents;
+import com.illusivesoulworks.polymorph.common.attachment.PolymorphFabricAttachments;
 import com.illusivesoulworks.polymorph.common.network.client.CPacketBlockEntityListener;
 import com.illusivesoulworks.polymorph.common.network.client.CPacketInWorldCycle;
 import com.illusivesoulworks.polymorph.common.network.client.CPacketPersistentRecipeSelection;
@@ -47,7 +47,7 @@ public class PolymorphFabricMod implements ModInitializer {
     PolymorphCommonMod.init();
     PolymorphCommonMod.setup();
     registerPayloads();
-    PolymorphFabricComponents.setup();
+    PolymorphFabricAttachments.setup();
     CommandRegistrationCallback.EVENT.register(
         (dispatcher, registryAccess, environment) -> PolymorphCommands.register(dispatcher));
     CommonEventsListener.setup();

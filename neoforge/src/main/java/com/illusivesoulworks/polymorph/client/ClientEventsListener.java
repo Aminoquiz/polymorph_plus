@@ -19,6 +19,7 @@ package com.illusivesoulworks.polymorph.client;
 
 import com.illusivesoulworks.polymorph.client.inworld.ClientInWorldStates;
 import com.illusivesoulworks.polymorph.client.inworld.InWorldClient;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -79,8 +80,9 @@ public class ClientEventsListener {
 
   @SubscribeEvent(priority = EventPriority.LOWEST)
   public void render(ScreenEvent.Render.Post evt) {
-    PolymorphClientEvents.renderIfMissed(evt.getScreen(), evt.getGuiGraphics(), evt.getMouseX(),
-        evt.getMouseY(), evt.getPartialTick());
+    GuiGraphicsExtractor graphics = evt.getGuiGraphics();
+    PolymorphClientEvents.renderIfMissed(evt.getScreen(), graphics, graphics.mouseX(),
+        graphics.mouseY(), graphics.partialTicks());
   }
 
   @SubscribeEvent

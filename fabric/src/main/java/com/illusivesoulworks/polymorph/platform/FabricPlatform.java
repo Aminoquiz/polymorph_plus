@@ -21,8 +21,7 @@ import com.illusivesoulworks.polymorph.api.common.base.IPolymorphNetwork;
 import com.illusivesoulworks.polymorph.api.common.capability.IBlockEntityRecipeData;
 import com.illusivesoulworks.polymorph.api.common.capability.IPlayerRecipeData;
 import com.illusivesoulworks.polymorph.common.PolymorphFabricPacketDistributor;
-import com.illusivesoulworks.polymorph.common.components.PolymorphFabricComponents;
-import com.illusivesoulworks.polymorph.common.components.WrappedRecipeDataComponent;
+import com.illusivesoulworks.polymorph.common.attachment.PolymorphFabricAttachments;
 import com.illusivesoulworks.polymorph.platform.services.IPlatform;
 import java.nio.file.Path;
 import java.util.Optional;
@@ -76,15 +75,12 @@ public class FabricPlatform implements IPlatform {
 
   @Override
   public IPlayerRecipeData getRecipeData(Player player) {
-    return PolymorphFabricComponents.PLAYER_RECIPE_DATA.getNullable(player);
+    return PolymorphFabricAttachments.getRecipeData(player);
   }
 
   @Override
   public IBlockEntityRecipeData getRecipeData(BlockEntity blockEntity) {
-    IBlockEntityRecipeData data =
-        PolymorphFabricComponents.BLOCK_ENTITY_RECIPE_DATA.getNullable(blockEntity);
-    // Callers test the concrete type (CampfireRecipeData), which the component hides.
-    return data instanceof WrappedRecipeDataComponent<?> wrapped ? wrapped.recipeData : data;
+    return PolymorphFabricAttachments.getRecipeData(blockEntity);
   }
 
   @Override

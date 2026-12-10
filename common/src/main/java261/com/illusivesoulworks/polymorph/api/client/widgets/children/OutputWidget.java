@@ -22,7 +22,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonInfo;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -57,8 +57,9 @@ public class OutputWidget extends AbstractWidget {
   }
 
   @Override
-  protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX,
-                                          int mouseY, float partialTicks) {
+  protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
     Minecraft minecraft = Minecraft.getInstance();
     WidgetSprites sprite = this.highlighted ? this.sprites.getSecond() : this.sprites.getFirst();
     Identifier texture = sprite.enabled();
@@ -74,7 +75,7 @@ public class OutputWidget extends AbstractWidget {
 
     if (!ownSprites || !PolymorphLook.outputButton(graphics, this.getX(), this.getY(),
         this.width, this.height, this.highlighted, hovered)) {
-      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, this.getX(), this.getY(),
+      graphics.blitSprite(GuiPipeline.TEXTURED, texture, this.getX(), this.getY(),
           this.width, this.height);
     }
     int k = 4;
@@ -82,8 +83,7 @@ public class OutputWidget extends AbstractWidget {
     graphics.itemDecorations(minecraft.font, this.getOutput(), this.getX() + k, this.getY() + k);
 
     if (this.preferred) {
-      // Marks the source the player told Polymorph to prefer. In-GUI on purpose: the actionbar
-      // message this replaces was drawn behind the open inventory and easy to miss.
+      // Marks the recipe the player chose to prefer.
       int sx = this.getX() + this.width - STAR_SIZE - 2;
       int sy = this.getY() + 2;
       drawStar(graphics, sx + 1, sy + 1,

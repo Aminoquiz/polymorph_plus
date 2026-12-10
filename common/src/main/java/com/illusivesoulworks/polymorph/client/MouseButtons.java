@@ -20,14 +20,10 @@ package com.illusivesoulworks.polymorph.client;
 import com.mojang.blaze3d.platform.InputConstants;
 
 /**
- * The mouse button codes of the version that is actually running.
- *
- * <p>{@code InputConstants.MOUSE_BUTTON_LEFT} and {@code MOUSE_BUTTON_RIGHT} are compile-time
- * constants: javac copies their value into the bytecode of whatever references them. A jar built
- * against a version that numbered the buttons 0 (left) and 1 (right) therefore still carries
- * those numbers when it runs on a version that renumbered them, which is what 26.3 did: left,
- * middle and right are now 1, 2 and 3. Resolving the keys by name is a runtime lookup, so it
- * returns the codes of the running game either way.
+ * Mouse button codes of the running game. {@code InputConstants.MOUSE_BUTTON_LEFT} and
+ * {@code MOUSE_BUTTON_RIGHT} are compile-time constants that javac inlines, and 26.3 renumbered
+ * the buttons from 0/1 to 1/3. Looking the keys up by name at runtime gives the right codes on
+ * every version.
  */
 public final class MouseButtons {
 

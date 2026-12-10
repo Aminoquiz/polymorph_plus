@@ -18,12 +18,9 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.BrewingStandBlockEntity;
 
 /**
- * The stand resolves one recipe per bottle, so vanilla asks the recipe manager up to three
- * times a tick with different inputs, and stops at the first match while idle. Broadcasting
- * from those calls would flip the picker between bottles and miss a conflict on a later one.
- * Resolution still goes through {@link AbstractRecipeData#getRecipe}; what the picker shows is
- * computed here once a tick over all three bottles: the first bottle with a conflict, else the
- * first one that brews.
+ * Vanilla asks the recipe manager once per bottle, up to three times a tick, and stops at the
+ * first match while idle, so the picker cannot follow those calls. It is computed here once a
+ * tick over the three bottles: the first with a conflict, else the first that brews.
  */
 public class BrewingStandRecipeData extends AbstractBlockEntityRecipeData<BrewingStandBlockEntity> {
 

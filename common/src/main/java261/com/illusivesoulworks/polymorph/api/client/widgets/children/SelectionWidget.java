@@ -172,19 +172,18 @@ public class SelectionWidget implements Renderable, GuiEventListener {
       OutputWidget widget = this.outputWidgets.get(i);
 
       if (i < firstVisible || i > lastVisible) {
-        widget.visible = false;
+        widget.setVisible(false);
         widget.setPosition(Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2);
         continue;
       }
-      widget.visible = true;
+      widget.setVisible(true);
       widget.setPosition(this.anchorX + (i - firstVisible) * BUTTON_SIZE, this.anchorY);
     }
   }
 
   /**
-   * The star means one thing only: this recipe is a favourite. The namespace and pack lists
-   * are deliberately not mirrored here, since they rank below the player's remembered click
-   * and marking them would promise a win the resolution does not give them.
+   * The star marks favourites only. The namespace and pack lists rank below the player's last
+   * click, so a star on them would promise a win they do not get.
    */
   private static int preferenceRank(Identifier id) {
     return PolymorphClientConfig.recipeRankOf(id.toString());
@@ -265,9 +264,8 @@ public class SelectionWidget implements Renderable, GuiEventListener {
   }
 
   /**
-   * Scrolls the visible row so that {@code resourceLocation} is on screen. Used by the
-   * shift+scroll cycling on the output slot: the selection can move to an entry that is
-   * currently paged out, and a pinned selector must follow it instead of going stale.
+   * Scrolls the visible row so that {@code resourceLocation} is on screen. Shift+scroll cycling
+   * can select an entry that is paged out.
    */
   public void scrollIntoView(Identifier resourceLocation) {
     if (!this.canScroll()) {
@@ -303,9 +301,7 @@ public class SelectionWidget implements Renderable, GuiEventListener {
   }
 
   /**
-   * The recipe the last accepted click landed on. The select callback is fired from inside
-   * this widget, so callers that need to know what was picked (shift-click to remember a
-   * source preference) read it back from here instead of duplicating the hit test.
+   * The recipe the last accepted click landed on.
    */
   public Identifier getLastSelected() {
     return this.lastSelected;
@@ -362,8 +358,7 @@ public class SelectionWidget implements Renderable, GuiEventListener {
   }
 
   @Override
-  public void extractRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-                                 float partialTicks) {
+  public void extractRenderState(@Nonnull GuiGraphicsExtractor graphics) {
 
     if (this.isActive()) {
       int x = Services.CLIENT_PLATFORM.getScreenLeft(this.containerScreen) + this.xOffset;
@@ -374,9 +369,9 @@ public class SelectionWidget implements Renderable, GuiEventListener {
       this.setPosition(x, y);
       this.hoveredButton = null;
       this.outputWidgets.forEach(button -> {
-        button.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        button.extractRenderState(graphics);
 
-        if (button.visible && button.isHoveredOrFocused()) {
+        if (button.isVisible() && button.isHighlighted()) {
           this.hoveredButton = button;
         }
       });
@@ -384,7 +379,7 @@ public class SelectionWidget implements Renderable, GuiEventListener {
         this.drawArrow(graphics, this.prevArrow, false, this.scrollOffset > 0);
         this.drawArrow(graphics, this.nextArrow, true, this.scrollOffset < this.maxScroll());
       }
-      this.renderTooltip(graphics, mouseX, mouseY);
+      this.renderTooltip(graphics, graphics.mouseX(), graphics.mouseY());
     }
   }
 
@@ -416,7 +411,7 @@ public class SelectionWidget implements Renderable, GuiEventListener {
 
       for (OutputWidget widget : this.outputWidgets) {
 
-        if (widget.visible && widget.mouseClicked(event, doubleClick)) {
+        if (widget.isVisible() && widget.mouseClicked(event, doubleClick)) {
           this.lastSelected = widget.getResourceLocation();
           onSelect.accept(widget.getResourceLocation());
           return true;

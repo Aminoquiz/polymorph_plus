@@ -67,16 +67,15 @@ public class OpenSelectionButton extends ImageButton {
   }
 
   @Override
-  public void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-                              float partialTicks) {
+  public void extractContents(@Nonnull GuiGraphicsExtractor graphics) {
     // Clamped so a GUI anchored near a window edge cannot push the button out of reach.
     this.setX(clamp(Services.CLIENT_PLATFORM.getScreenLeft(this.containerScreen) + this.xOffset,
         Minecraft.getInstance().getWindow().getGuiScaledWidth() - this.width));
     this.setY(clamp(Services.CLIENT_PLATFORM.getScreenTop(this.containerScreen) + this.yOffset,
         Minecraft.getInstance().getWindow().getGuiScaledHeight() - this.height));
     if (!this.ownSprites || !PolymorphLook.selectorButton(graphics, this.getX(), this.getY(),
-        this.width, this.height, this.isHoveredOrFocused(), GLYPH, GLYPH_SIZE)) {
-      super.extractContents(graphics, mouseX, mouseY, partialTicks);
+        this.width, this.height, this.isHighlighted(), GLYPH, GLYPH_SIZE)) {
+      super.extractContents(graphics);
     }
   }
 

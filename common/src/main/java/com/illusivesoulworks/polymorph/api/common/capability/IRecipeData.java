@@ -22,6 +22,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.SortedSet;
 import javax.annotation.Nonnull;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.nbt.CompoundTag;
@@ -45,10 +46,8 @@ public interface IRecipeData<E> {
   void setSelectedRecipe(RecipeHolder<?> recipe);
 
   /**
-   * Records the selection by id rather than by holder. On MC 26.x the client has no full
-   * recipe manager of its own, so a holder cannot always be looked up there; the id is
-   * enough, since resolution only ever compares it against the candidates it already has.
-   * Defaults are no-ops so third-party implementations keep compiling.
+   * Records the selection by id. On 26.x the client has no full recipe manager, so it cannot
+   * always look a holder up. The default does nothing, so existing implementations still compile.
    */
   default void setSelectedRecipeId(ResourceLocation id) {
   }
@@ -58,9 +57,8 @@ public interface IRecipeData<E> {
   }
 
   /**
-   * Records a deliberate pick by the player, as opposed to {@link #setSelectedRecipeId} which
-   * only mirrors what resolution landed on. Only the deliberate one is persisted, and only it
-   * competes with the player's favourites.
+   * Records a pick the player made, unlike {@link #setSelectedRecipeId}, which mirrors the
+   * resolved recipe. Only this pick is saved, and only it competes with the player's favourites.
    */
   default void chooseRecipe(ResourceLocation id) {
     this.setSelectedRecipeId(id);
@@ -86,5 +84,5 @@ public interface IRecipeData<E> {
   @Nonnull
   CompoundTag writeNBT(HolderLookup.Provider provider);
 
-  void readNBT(HolderLookup.Provider provider, CompoundTag compound);
+  void readNBT(HolderGetter.Provider provider, CompoundTag compound);
 }

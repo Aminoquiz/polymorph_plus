@@ -18,11 +18,11 @@ public class MixinAbstractRecipeBookScreen {
   @Inject(
       at = @At(
           value = "INVOKE",
-          target = "Lnet/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen;extractCarriedItem(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"),
+          target = "Lnet/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen;extractCarriedItem(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"),
       method = "extractRenderState")
-  private void polymorph$extractSelector(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-                                         float partialTicks, CallbackInfo ci) {
+  private void polymorph$extractSelector(GuiGraphicsExtractor graphics, CallbackInfo ci) {
     graphics.nextStratum();
-    PolymorphClientEvents.render((Screen) (Object) this, graphics, mouseX, mouseY, partialTicks);
+    PolymorphClientEvents.render((Screen) (Object) this, graphics, graphics.mouseX(), graphics.mouseY(),
+        graphics.partialTicks());
   }
 }

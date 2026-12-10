@@ -17,3 +17,6 @@ DESCRIPTION_curseforge.md
 # Local paths go in <user home>/.gradle/gradle.properties instead.
 ROADMAP.md
 local.properties
+
+# Jars from private mavens, resolved through the flatDir repository in buildSrc
+libs/
