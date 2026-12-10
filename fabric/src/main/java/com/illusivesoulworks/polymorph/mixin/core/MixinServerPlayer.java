@@ -25,9 +25,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// Plain mixin (no `extends Player`) to avoid coupling to the Player constructor whose
-// signature shifted in 26.1. containerMenu is declared on Player (parent), so @Shadow
-// on a ServerPlayer mixin cannot resolve it. Access it directly through the cast ref.
+// No `extends Player`, so the mixin does not depend on the Player constructor. containerMenu
+// is declared on Player, which @Shadow on a ServerPlayer mixin cannot reach.
 @Mixin(ServerPlayer.class)
 public abstract class MixinServerPlayer {
 

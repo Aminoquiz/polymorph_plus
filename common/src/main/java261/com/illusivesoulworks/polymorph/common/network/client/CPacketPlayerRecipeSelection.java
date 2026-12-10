@@ -26,11 +26,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 
-/**
- * MC 26.1 fork. {@code RecipeManager.byKey} now takes {@code ResourceKey<Recipe<?>>};
- * wrap the payload Identifier before lookup. {@code Level.getRecipeManager()} gone —
- * route through {@code ServerLevel.recipeAccess()}.
- */
 public record CPacketPlayerRecipeSelection(Identifier recipe) implements CustomPacketPayload {
 
   public static final Type<CPacketPlayerRecipeSelection> TYPE = new Type<>(

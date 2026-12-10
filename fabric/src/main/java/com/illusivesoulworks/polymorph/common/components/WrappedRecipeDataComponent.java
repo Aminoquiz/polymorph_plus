@@ -19,10 +19,8 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-// Delegates every IBlockEntityRecipeData method to the inner recipeData so that loader
-// agnostic state (selected recipe, listener list) lives on a single object. Without these
-// overrides, callers retrieving the component-as-IBlockEntityRecipeData hit this wrapper's
-// own (unused) base-class state, while the real data sits on the wrapped instance.
+// Delegates to the wrapped recipeData; without these overrides, callers would read this
+// wrapper's unused base-class state.
 public class WrappedRecipeDataComponent<M extends BlockEntity>
     extends AbstractBlockEntityRecipeDataComponent<M> {
 

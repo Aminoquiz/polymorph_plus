@@ -8,6 +8,7 @@
 package com.illusivesoulworks.polymorph.common.integration.util;
 
 import com.illusivesoulworks.polymorph.api.PolymorphApi;
+import com.illusivesoulworks.polymorph.api.common.capability.IPlayerRecipeData;
 import com.illusivesoulworks.polymorph.api.client.PolymorphWidgets;
 import com.illusivesoulworks.polymorph.api.client.base.IRecipesWidget;
 import net.minecraft.client.Minecraft;
@@ -16,10 +17,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 /**
- * Forked because RecipeHolder.id() returns {@code ResourceKey<Recipe<?>>} here, so it needs
- * identifier() unwrapping before the recipe id reaches the widget. selectRecipe also bypasses
- * the widget when it is null, so JEI/REI auto-fill works when fired from their own screens with
- * no crafting container open yet.
+ * selectRecipe works without a widget, so JEI and REI auto-fill works from their own screens
+ * before a crafting container is open.
  */
 public class RecipeTransfer {
 
@@ -40,8 +39,10 @@ public class RecipeTransfer {
     PolymorphApi api = PolymorphApi.getInstance();
     Player player = Minecraft.getInstance().player;
 
-    if (player != null) {
-      api.getPlayerRecipeData(player).chooseRecipe(id);
+    IPlayerRecipeData data = player != null ? api.getPlayerRecipeData(player) : null;
+
+    if (data != null) {
+      data.chooseRecipe(id);
       api.getNetwork().sendPlayerRecipeSelectionC2S(id);
     }
   }

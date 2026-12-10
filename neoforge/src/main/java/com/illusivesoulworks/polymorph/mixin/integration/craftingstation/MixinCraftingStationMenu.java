@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-// Crafting Station: J/EMI Edition Updated dropped its own Polymorph hook on 26.x. Its menu extends
-// AbstractContainerMenu directly, so the vanilla crafting menu mixin never reaches it.
+// Crafting Station: J/EMI Edition Updated has no Polymorph hook on 26.x, and its menu extends
+// AbstractContainerMenu, which the vanilla crafting menu mixin does not reach.
 @SuppressWarnings("unused")
 @Pseudo
 @Mixin(targets = "com.leclowndu93150.craftingstationjei.menu.CraftingStationMenu", remap = false)

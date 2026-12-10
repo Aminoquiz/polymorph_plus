@@ -78,10 +78,8 @@ public class PolymorphNeoForgeMod {
   }
 
   private void registerPayload(final RegisterPayloadHandlersEvent evt) {
-    // optional() on every payload so vanilla or polymorph-less clients can
-    // still connect to a polymorph_plus server (and vice versa). When one
-    // side lacks the mod, the selector UI simply does not surface; vanilla
-    // first-match recipe resolution takes over. Never rejects the handshake.
+    // Optional payloads let a client or server without Polymorph+ connect; the selector then does
+    // not show and vanilla first match applies.
     final PayloadRegistrar registrar = evt.registrar(PolymorphApi.MOD_ID).optional();
 
     registrar.playToClient(SPacketRecipesList.TYPE, SPacketRecipesList.STREAM_CODEC,

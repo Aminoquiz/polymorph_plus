@@ -7,6 +7,7 @@
 
 package com.illusivesoulworks.polymorph.common.network.server;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.api.PolymorphApi;
 import com.illusivesoulworks.polymorph.common.priority.RecipePriority;
 import java.util.List;
@@ -18,16 +19,13 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Pushes the datapack-shipped source-priority list to the client on join and on every
- * {@code /reload}.
- *
- * <p>The list is server-authoritative, but resolution is not exclusively server-side: AE2's
- * pattern encoding terminal computes its crafting output on the client, so a client that does
- * not know the pack order would preview a different recipe from the one the server encodes.
- * Sending it keeps both sides on the same ranking. An empty list is meaningful and must still
- * be sent, since it is how a client forgets the previous world's list.
+ * The datapack source-priority list, sent on join and on every {@code /reload}. The client
+ * needs it because some menus resolve on the client too (AE2's pattern encoding terminal). An
+ * empty list is still sent, to clear the previous world's list. Also carries the server's
+ * conflicts-only flag, which hides the client's selectors.
  */
-public record SPacketPackPriority(List<String> namespaces) implements CustomPacketPayload {
+public record SPacketPackPriority(List<String> namespaces, boolean conflictsOnly)
+    implements CustomPacketPayload {
 
   public static final int MAX_ENTRIES = 256;
   public static final int MAX_LENGTH = 64;
@@ -38,10 +36,13 @@ public record SPacketPackPriority(List<String> namespaces) implements CustomPack
       StreamCodec.composite(
           ByteBufCodecs.stringUtf8(MAX_LENGTH).apply(ByteBufCodecs.list(MAX_ENTRIES)),
           SPacketPackPriority::namespaces,
+          ByteBufCodecs.BOOL,
+          SPacketPackPriority::conflictsOnly,
           SPacketPackPriority::new);
 
   public static void handle(SPacketPackPriority packet) {
     RecipePriority.setClientPackNamespaces(packet.namespaces());
+    PolymorphServerConfig.setClientConflictsOnly(packet.conflictsOnly());
   }
 
   @Nonnull

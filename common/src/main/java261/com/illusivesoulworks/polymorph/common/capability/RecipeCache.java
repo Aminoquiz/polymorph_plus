@@ -23,12 +23,8 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 /**
- * MC 26.1 fork. {@code Level.getRecipeManager()} is gone — server-side route through
- * {@code ServerLevel.recipeAccess()} or {@code level.getServer().getRecipeManager()}.
- * The public {@code RecipeManager.getRecipesFor(...)} that returned the typed list is
- * also gone; only {@code getRecipeFor} (singular Optional) and {@code getRecipes()} (full
- * collection) remain. Polymorph still needs the FULL match list to present a choice, so
- * we filter {@code getRecipes()} by type + {@code Recipe#matches} ourselves.
+ * On 26.x, {@code RecipeManager} has no {@code getRecipesFor} returning every match, so the
+ * full recipe collection is filtered by type and {@code Recipe#matches}.
  */
 public class RecipeCache {
 

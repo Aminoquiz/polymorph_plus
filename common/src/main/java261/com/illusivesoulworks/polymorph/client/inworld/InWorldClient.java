@@ -1,5 +1,6 @@
 package com.illusivesoulworks.polymorph.client.inworld;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.api.PolymorphApi;
 import com.illusivesoulworks.polymorph.api.inworld.IInWorldProvider;
 import com.illusivesoulworks.polymorph.api.inworld.IndicatorSpot;
@@ -52,6 +53,10 @@ public final class InWorldClient {
    */
   public static boolean attack(LocalPlayer player, BlockPos pos) {
 
+    if (PolymorphServerConfig.isConflictsOnly(true)) {
+      return false;
+    }
+
     int index =
         indicatorAt(player, pos, player.pick(player.blockInteractionRange(), 1.0F, false));
 
@@ -94,7 +99,8 @@ public final class InWorldClient {
     ClientLevel level = minecraft.level;
     LocalPlayer player = minecraft.player;
 
-    if (level == null || player == null || !PolymorphClientConfig.isInWorldIndicators()) {
+    if (level == null || player == null || !PolymorphClientConfig.isInWorldIndicators()
+        || PolymorphServerConfig.isConflictsOnly(true)) {
       return;
     }
     Map<BlockPos, Map<Integer, InWorldState>> states = ClientInWorldStates.all();
