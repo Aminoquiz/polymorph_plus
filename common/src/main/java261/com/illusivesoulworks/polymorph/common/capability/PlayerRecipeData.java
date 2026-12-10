@@ -30,17 +30,11 @@ import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-/**
- * MC 26.1 fork. Only difference vs 1.21.1 is unwrapping {@code RecipeHolder.id()} —
- * a {@code ResourceKey<Recipe<?>>} — to the {@link Identifier} the network layer
- * still consumes.
- */
 public class PlayerRecipeData extends AbstractRecipeData<Player> implements
     IPlayerRecipeData {
 
-  // Namespace lists share one integer scale: the player's own list occupies the low range, the
-  // pack list is shifted above it. Favourites are ranked separately, on their own axis, because
-  // they sit above the remembered click rather than below it.
+  // The player's namespace list takes the low ranks and the pack list sits above it. Favourites
+  // are ranked apart because they outrank the remembered click.
   private static final int PACK_RANK_OFFSET = 1 << 20;
 
   private AbstractContainerMenu containerMenu;
@@ -124,8 +118,7 @@ public class PlayerRecipeData extends AbstractRecipeData<Player> implements
       Player player = this.getOwner();
 
       if (player.level().isClientSide()) {
-        // Client-side resolution (AE2's pattern terminal computes its output there) can run
-        // before the screen has built its widget, so queue the list instead of dropping it.
+        // Client-side resolution (AE2's pattern terminal) can run before the screen builds its widget.
         RecipesWidget.deliver(packetData.getFirst(), packetData.getSecond());
       } else if (player instanceof ServerPlayer) {
         PolymorphApi.getInstance().getNetwork()
@@ -170,10 +163,8 @@ public class PlayerRecipeData extends AbstractRecipeData<Player> implements
   }
 
   /**
-   * A menu that resolves its output on both sides, such as the AE2 crafting terminal, runs this
-   * on the client too, where the uploaded lists never land: only the server-bound handler fills
-   * them. Reading the config directly there keeps the two sides on the same answer instead of
-   * letting the client draw a candidate the server is about to replace.
+   * A menu that resolves on both sides (AE2's crafting terminal) runs this on the client, where
+   * the uploaded lists never arrive, so the client reads its own config.
    */
   private boolean useClientConfig() {
     return this.getOwner().level().isClientSide();
@@ -210,9 +201,8 @@ public class PlayerRecipeData extends AbstractRecipeData<Player> implements
   }
 
   /**
-   * Valid only while the menu it was made on is still the one the player has open. Comparing
-   * menu instances is enough: closing a screen swaps in a different menu, so the override
-   * expires on its own with no close event to hook.
+   * Valid while the menu it was made on is still open. Closing a screen swaps in another menu
+   * instance, so no close event is needed.
    */
   @Override
   protected Identifier getSessionChoice() {

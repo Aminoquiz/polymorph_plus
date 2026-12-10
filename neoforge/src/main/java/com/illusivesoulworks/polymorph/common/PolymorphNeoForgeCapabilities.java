@@ -25,12 +25,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * MC 26.1 / NeoForge 26.1 fork. {@code INBTSerializable} was removed; attachments now
- * persist through {@link ValueOutput} / {@link ValueInput} via either
- * {@link AttachmentType.Builder#serialize(com.mojang.serialization.MapCodec)} or a custom
- * {@link IAttachmentSerializer}. Bridge the existing NBT-based {@code IRecipeData}
- * write/readNBT into ValueIO by storing the produced {@code CompoundTag} under a fixed
- * key with {@link CompoundTag#CODEC}.
+ * NeoForge 26.x attachments persist through {@link ValueOutput} and {@link ValueInput}, so the
+ * NBT written by {@code IRecipeData} is stored under a fixed key with {@link CompoundTag#CODEC}.
  */
 public class PolymorphNeoForgeCapabilities {
 
@@ -44,6 +40,7 @@ public class PolymorphNeoForgeCapabilities {
           "recipe_data",
           () -> AttachmentType.builder(RecipeDataAttachment::new)
               .serialize(new RecipeDataSerializer())
+              .copyOnDeath()
               .build()
       );
 

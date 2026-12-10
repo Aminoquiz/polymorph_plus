@@ -7,6 +7,7 @@
  */
 package com.illusivesoulworks.polymorph.mixin.core;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -33,6 +34,10 @@ public abstract class MixinRecipeCache {
   )
   private void polymorph$get(ServerLevel level, CraftingInput craftingInput,
                              CallbackInfoReturnable<Optional<RecipeHolder<CraftingRecipe>>> cir) {
+
+    if (PolymorphServerConfig.isConflictsOnly()) {
+      return;
+    }
     cir.setReturnValue(this.compute(craftingInput, level));
   }
 

@@ -58,15 +58,14 @@ public class PolymorphFabricPacketDistributor implements IPolymorphNetwork {
     try {
       ClientPlayNetworking.send(new CPacketPlayerPriority(namespaces, recipes));
     } catch (Exception e) {
-      // Server has no channel for this payload (vanilla or polymorph-less). Harmless: the
-      // player keeps their local list and resolution falls back to pack list / first-match.
+      // A server without the payload channel: resolution falls back to the pack list or first match.
       PolymorphConstants.LOG.debug("Could not send recipe source priority to the server", e);
     }
   }
 
   @Override
   public void sendPackPriorityS2C(ServerPlayer player, List<String> namespaces) {
-    ServerPlayNetworking.send(player, new SPacketPackPriority(namespaces));
+    ServerPlayNetworking.send(player, new SPacketPackPriority(namespaces, PolymorphServerConfig.isConflictsOnly()));
   }
 
   @Override
