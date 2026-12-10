@@ -78,6 +78,8 @@ dependencies {
                 include: ['RoughlyEnoughItems-*.jar', 'FastWorkbench-*.jar'])
     }
     compileOnly fileTree(dir: rootProject.file('../../../external_sources/jars'), include: ["rei/RoughlyEnoughItems-26.1.*.jar", "fastworkbench/FastWorkbench-26.1.2-*.jar", "fastfurnace/FastFurnace-26.1.2-*.jar", "fastsuite/FastSuite-26.1.2-*.jar"])
+    compileOnly fileTree(rootProject.file('../../../external_sources/jars/integratedterminals/26.1.2')) { include '*.jar' }
+    compileOnly fileTree(dir: file('local-mod-jars/integratedterminals'), include: '*.jar')
     // Extra mods for dev runs. Opt-in: -Pdev_run_mods=<folder of jars>. A dev run does not scan
     // the game directory's mods folder, and 26.x has no additionalRuntimeClasspath.
     def devRunMods = project.findProperty('dev_run_mods')

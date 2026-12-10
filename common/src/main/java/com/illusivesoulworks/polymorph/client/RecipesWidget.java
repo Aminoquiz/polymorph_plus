@@ -17,6 +17,7 @@
 
 package com.illusivesoulworks.polymorph.client;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.api.PolymorphApi;
 import com.illusivesoulworks.polymorph.api.client.PolymorphWidgets;
 import com.illusivesoulworks.polymorph.api.client.base.IRecipesWidget;
@@ -94,6 +95,11 @@ public class RecipesWidget {
   }
 
   public static void create(AbstractContainerScreen<?> containerScreen) {
+
+    if (PolymorphServerConfig.isConflictsOnly(true)) {
+      clear();
+      return;
+    }
 
     if (containerScreen == lastScreen && widget != null) {
       return;

@@ -5,6 +5,7 @@
   "mixins": [
     "craftingstation.MixinCraftingStationMenu",
     "fastbench.MixinFastBenchUtil",
+    "integratedterminals.MixinTerminalStorageTabCraftingCommon",
     "roughlyenoughitems.MixinInternalWidgets"
   ],
   "plugin": "com.illusivesoulworks.polymorph.mixin.IntegratedMixinPlugin",

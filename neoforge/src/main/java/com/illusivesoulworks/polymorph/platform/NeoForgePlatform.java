@@ -53,8 +53,8 @@ public class NeoForgePlatform implements IPlatform {
     if (list != null) {
       return list.isLoaded(id);
     }
-    // Dedicated server boot path: IntegratedMixinPlugin can be queried before ModList is
-    // constructed. Fall back to LoadingModList which is populated earlier.
+    // On a dedicated server, IntegratedMixinPlugin can ask before ModList exists; LoadingModList is
+    // filled earlier.
     net.neoforged.fml.loading.LoadingModList loading = net.neoforged.fml.loading.LoadingModList.get();
     return loading != null && loading.getModFileById(id) != null;
   }

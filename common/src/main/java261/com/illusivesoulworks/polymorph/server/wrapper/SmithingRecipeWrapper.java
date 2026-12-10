@@ -13,13 +13,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.minecraft.world.item.crafting.SmithingTrimRecipe;
 
-/**
- * MC 26.1 fork. The 1.21.1 source pulled template/base/addition via {@code Accessor*}
- * mixins on package-private fields. On 26.x those fields are exposed by PUBLIC accessors
- * ({@code templateIngredient() / baseIngredient() / additionIngredient()}), and the
- * template/addition fields are now {@code Optional<Ingredient>}. Conflict logic
- * preserved 1:1 from upstream, just routed through the new accessors.
- */
 public class SmithingRecipeWrapper extends RecipeWrapper {
 
   public SmithingRecipeWrapper(RecipeHolder<?> pRecipe) {

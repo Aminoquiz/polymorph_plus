@@ -14,12 +14,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
-/**
- * MC 26.1 fork. {@code Recipe.getIngredients()} is gone — ingredients now live behind
- * {@code recipe.placementInfo().ingredients()}. {@code RecipeHolder.id()} now returns
- * {@code ResourceKey<Recipe<?>>}; unwrap with {@code identifier()} to get the underlying
- * {@link Identifier} this wrapper exposes.
- */
 public class RecipeWrapper {
 
   private final RecipeHolder<?> recipe;

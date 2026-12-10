@@ -121,7 +121,8 @@ public class PolymorphIntegrations {
     IRONFURNACES("ironfurnaces", true, Loader.NEOFORGE),
     SOPHISTICATEDCORE("sophisticatedcore", true, Loader.NEOFORGE),
     TOMS_STORAGE("toms_storage", true, Loader.FABRIC, Loader.NEOFORGE),
-    TRAVELERSBACKPACK("travelersbackpack", true, Loader.FABRIC, Loader.NEOFORGE);
+    TRAVELERSBACKPACK("travelersbackpack", true, Loader.FABRIC, Loader.NEOFORGE),
+    INTEGRATEDTERMINALS("integratedterminals", true, Loader.NEOFORGE);
 
     private final String id;
     private final boolean defaultValue;

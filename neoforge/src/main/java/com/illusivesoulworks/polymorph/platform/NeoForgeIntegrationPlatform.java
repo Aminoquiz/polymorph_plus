@@ -20,6 +20,7 @@ package com.illusivesoulworks.polymorph.platform;
 import com.illusivesoulworks.polymorph.common.integration.AbstractCompatibilityModule;
 import com.illusivesoulworks.polymorph.common.integration.PolymorphIntegrations;
 import com.illusivesoulworks.polymorph.common.integration.craftingslots.CraftingSlotsModule;
+import com.illusivesoulworks.polymorph.common.integration.integratedterminals.IntegratedTerminalsModule;
 import com.illusivesoulworks.polymorph.common.integration.craftingstation.CraftingStationModule;
 import com.illusivesoulworks.polymorph.common.integration.fastfurnace.FastFurnaceModule;
 import com.illusivesoulworks.polymorph.common.integration.sophisticatedcore.SophisticatedCoreModule;
@@ -51,6 +52,8 @@ public class NeoForgeIntegrationPlatform implements IIntegrationPlatform {
     modules.put(PolymorphIntegrations.Mod.IRONFURNACES.getId(), () -> IronFurnacesModule::new);
     modules.put(PolymorphIntegrations.Mod.SOPHISTICATEDCORE.getId(),
         () -> SophisticatedCoreModule::new);
+    modules.put(PolymorphIntegrations.Mod.INTEGRATEDTERMINALS.getId(),
+        () -> IntegratedTerminalsModule::new);
     return modules;
   }
 }

@@ -41,13 +41,6 @@ import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 
-/**
- * MC 26.1 fork. Permission check moved off integer levels to a named permission
- * (COMMANDS_GAMEMASTER == legacy op level 2). RecipeManager.getAllRecipesFor(type) is
- * gone — filter the full recipe collection by recipe type. ServerLevel exposes its
- * recipe manager as {@code recipeAccess()} (covariant return) instead of
- * {@code getRecipeManager()}.
- */
 public class PolymorphCommands {
 
   public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -86,8 +79,7 @@ public class PolymorphCommands {
           Files.write(Paths.get(Services.PLATFORM.getGameDir() + "/logs/polymorph-conflicts.log"),
               output, StandardCharsets.UTF_8);
         } catch (IOException e) {
-          // Through the logger, not stdout: a stack trace on stdout does not make it into the
-          // log file players attach to bug reports.
+          // A stack trace on stdout does not reach the log file players attach to reports.
           PolymorphConstants.LOG.error("Failed to write the recipe conflict report", e);
         }
       }
