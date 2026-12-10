@@ -61,9 +61,8 @@ public class MixinRecipeManager implements IRecipeContext {
     }
   }
 
-  // MC 26.x CrafterBlock.getPotentialResults -> RecipeCache.compute -> 3-arg getRecipeFor.
-  // The crafting table uses the 4-arg overload (with lastRecipe), so for Crafter we also
-  // need to hook this one or no conflicts surface from the Crafter UI.
+  // The crafter reaches the 3-arg getRecipeFor through RecipeCache.compute; the crafting table
+  // uses the 4-arg overload.
   @Inject(
       at = @At("HEAD"),
       method = "getRecipeFor(Lnet/minecraft/world/item/crafting/RecipeType;Lnet/minecraft/world/item/crafting/RecipeInput;Lnet/minecraft/world/level/Level;)Ljava/util/Optional;",

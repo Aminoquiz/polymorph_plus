@@ -60,4 +60,6 @@ dependencies {
     // compileOnly "mezz.jei:jei-1.21-common:${jei_version}"
     compileOnly "mezz.jei:jei-1.21.8-common:${jei_version}"
     compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
+    compileOnly fileTree(rootProject.file('../../../external_sources/jars/integratedterminals/1.21.8')) { include '*.jar' }
+    compileOnly fileTree(dir: file('local-mod-jars/integratedterminals'), include: '*.jar')
 }

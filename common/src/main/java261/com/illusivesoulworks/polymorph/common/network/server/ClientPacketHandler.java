@@ -24,10 +24,9 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
 
 /**
- * MC 26.1 fork. The client holds no full {@code RecipeManager} — only a {@code RecipeAccess}
- * surface (property sets + stonecutter) — and {@code ClientLevel.getServer()} is null even in
- * single player, so a holder cannot be looked up here at all. The selection is therefore stored
- * by {@link Identifier} and matched against the candidates during resolution instead.
+ * The client has no full {@code RecipeManager} and {@code ClientLevel.getServer()} is null even
+ * in single player, so the selection is stored by {@link Identifier} and matched against the
+ * candidates during resolution.
  */
 public class ClientPacketHandler {
 

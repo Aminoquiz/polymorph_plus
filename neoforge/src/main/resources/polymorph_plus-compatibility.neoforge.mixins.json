@@ -2,7 +2,9 @@
   "required": false,
   "package": "com.illusivesoulworks.polymorph.mixin.integration",
   "compatibilityLevel": "JAVA_16",
-  "mixins": [],
+  "mixins": [
+    "integratedterminals.MixinTerminalStorageTabCraftingCommon"
+  ],
   "client": [
     "roughlyenoughitems.MixinInternalWidgets"
   ],

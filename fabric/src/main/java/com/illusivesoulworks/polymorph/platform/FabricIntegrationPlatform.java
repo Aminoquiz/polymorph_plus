@@ -27,7 +27,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
-// QuickBench, REI and JEI have no Fabric 1.21.8 integration to integrate with yet.
+// QuickBench, REI and JEI have no Fabric 1.21.8 build to integrate with.
 public class FabricIntegrationPlatform implements IIntegrationPlatform {
 
   @Override

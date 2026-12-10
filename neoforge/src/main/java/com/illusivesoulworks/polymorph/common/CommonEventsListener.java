@@ -43,8 +43,7 @@ public class CommonEventsListener {
   public void playerLoggedIn(final PlayerEvent.PlayerLoggedInEvent evt) {
 
     if (evt.getEntity() instanceof ServerPlayer serverPlayer) {
-      // The pack list is server-authoritative but the client resolves conflicts too (AE2's
-      // pattern terminal does it client-side), so both sides need the same ranking.
+      // Some menus resolve conflicts on the client too (AE2's pattern terminal).
       PolymorphApi.getInstance().getNetwork()
           .sendPackPriorityS2C(serverPlayer, RecipePriority.getPackNamespaces());
     }

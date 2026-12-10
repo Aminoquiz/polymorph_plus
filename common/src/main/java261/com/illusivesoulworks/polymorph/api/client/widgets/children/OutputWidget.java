@@ -66,8 +66,7 @@ public class OutputWidget extends AbstractWidget {
     graphics.renderItemDecorations(minecraft.font, this.getOutput(), this.getX() + k, this.getY() + k);
 
     if (this.preferred) {
-      // Marks the source the player told Polymorph to prefer. In-GUI on purpose: the actionbar
-      // message this replaces was drawn behind the open inventory and easy to miss.
+      // Marks the recipe the player chose to prefer.
       int sx = this.getX() + this.width - STAR_SIZE - 2;
       int sy = this.getY() + 2;
       drawStar(graphics, sx + 1, sy + 1, STAR_SHADOW);
