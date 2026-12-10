@@ -48,9 +48,8 @@ public class ClientEventsListener {
     ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
       PolymorphClientEvents.initScreen(screen);
       ScreenEvents.afterRender(screen).register(PolymorphClientEvents::renderIfMissed);
-      // allowMouseClick / allowMouseScroll return true to allow, false to block. Our
-      // mouseClick / mouseScroll return true when the polymorph widget consumed it
-      // (vanilla should be blocked). Invert.
+      // allowMouseClick and allowMouseScroll return false to block the event; mouseClick and
+      // mouseScroll return true when the selector consumed it.
       ScreenMouseEvents.allowMouseClick(screen).register((s, mx, my, btn) ->
           !PolymorphClientEvents.mouseClick(s, mx, my, btn));
       ScreenMouseEvents.allowMouseScroll(screen).register((s, mx, my, hAmt, vAmt) ->

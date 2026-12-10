@@ -20,6 +20,7 @@ package com.illusivesoulworks.polymorph.platform;
 import com.illusivesoulworks.polymorph.common.integration.AbstractCompatibilityModule;
 import com.illusivesoulworks.polymorph.common.integration.PolymorphIntegrations;
 import com.illusivesoulworks.polymorph.common.integration.fastbench.FastBenchModule;
+import com.illusivesoulworks.polymorph.common.integration.integratedterminals.IntegratedTerminalsModule;
 import com.illusivesoulworks.polymorph.common.integration.fastfurnace.FastFurnaceModule;
 import com.illusivesoulworks.polymorph.common.integration.sophisticatedcore.SophisticatedCoreModule;
 import com.illusivesoulworks.polymorph.common.integration.toms_storage.TomsStorageModule;
@@ -56,6 +57,8 @@ public class NeoForgeIntegrationPlatform implements IIntegrationPlatform {
         () -> SophisticatedCoreModule::new);
     result.put(PolymorphIntegrations.Mod.OVERGEARED.getId(), () -> OvergearedModule::new);
     result.put(PolymorphIntegrations.Mod.HEPHAESTUS.getId(), () -> HephaestusModule::new);
+    result.put(PolymorphIntegrations.Mod.INTEGRATEDTERMINALS.getId(),
+        () -> IntegratedTerminalsModule::new);
     return result;
   }
 }

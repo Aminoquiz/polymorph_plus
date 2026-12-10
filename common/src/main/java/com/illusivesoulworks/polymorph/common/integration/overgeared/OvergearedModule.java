@@ -64,7 +64,7 @@ public class OvergearedModule extends AbstractCompatibilityModule {
 
   /**
    * Overgeared cools an item into the first matching cooling recipe. With several matches, this
-   * applies the cooling player's favourites, then the pack order, so the result no longer depends
+   * applies the cooling player's favourites, then the pack order, so the result does not depend
    * on recipe load order.
    */
   public static Optional<?> pickCoolingRecipe(Stream<?> matches) {

@@ -96,9 +96,8 @@ public class OutputWidget extends AbstractWidget {
         this.getY() + k);
 
     if (this.preferred) {
-      // Marks the source the player told Polymorph to prefer. In-GUI on purpose: the actionbar
-      // message this replaces was drawn behind the open inventory and easy to miss. Drawn inside
-      // the pushed pose so it lands on top of the item rather than under it.
+      // Marks the recipe the player chose to prefer. Drawn inside the pushed pose so it lands on
+      // top of the item.
       int sx = this.getX() + this.width - STAR_SIZE - 2;
       int sy = this.getY() + 2;
       poseStack.pushPose();

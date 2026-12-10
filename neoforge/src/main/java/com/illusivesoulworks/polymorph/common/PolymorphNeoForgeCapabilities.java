@@ -41,7 +41,7 @@ public class PolymorphNeoForgeCapabilities {
 
   public static final Supplier<AttachmentType<RecipeDataAttachment>> RECIPE_DATA =
       ATTACHMENT_TYPES.register(
-          "recipe_data", () -> AttachmentType.serializable(RecipeDataAttachment::new).build()
+          "recipe_data", () -> AttachmentType.serializable(RecipeDataAttachment::new).copyOnDeath().build()
       );
 
   public static void setup(IEventBus eventBus) {

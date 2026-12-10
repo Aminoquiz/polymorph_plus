@@ -46,8 +46,8 @@ public class IntegratedMixinPlugin implements IMixinConfigPlugin, IMixinErrorHan
     return null;
   }
 
-  // Runs while mixin configs are still being prepared: loading any game class here (Services,
-  // PolymorphIntegrations) loads it before other mods' mixins are registered (issue #14).
+  // Runs while mixin configs are still being prepared: loading a game class here (Services,
+  // PolymorphIntegrations) loads it before other mods' mixins are registered.
   @Override
   public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
 

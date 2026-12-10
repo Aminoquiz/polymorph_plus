@@ -1,6 +1,7 @@
 package com.illusivesoulworks.polymorph.common.integration.util;
 
 import com.illusivesoulworks.polymorph.api.PolymorphApi;
+import com.illusivesoulworks.polymorph.api.common.capability.IPlayerRecipeData;
 import com.illusivesoulworks.polymorph.api.client.PolymorphWidgets;
 import com.illusivesoulworks.polymorph.api.client.base.IRecipesWidget;
 import net.minecraft.client.Minecraft;
@@ -28,8 +29,10 @@ public class RecipeTransfer {
     PolymorphApi api = PolymorphApi.getInstance();
     Player player = Minecraft.getInstance().player;
 
-    if (player != null) {
-      api.getPlayerRecipeData(player).chooseRecipe(id);
+    IPlayerRecipeData data = player != null ? api.getPlayerRecipeData(player) : null;
+
+    if (data != null) {
+      data.chooseRecipe(id);
       api.getNetwork().sendPlayerRecipeSelectionC2S(id);
     }
   }

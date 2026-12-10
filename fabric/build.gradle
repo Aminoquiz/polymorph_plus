@@ -25,7 +25,8 @@ dependencies {
     modCompileOnly("dev.dryaides:minuit-fabric-1.21.1:${minuit_version}") { transitive = false }
     modCompileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
 
-    modCompileOnly files(rootProject.file('../../../external_sources/jars/quickbench/quickbench-4.4.2+mc.1.21.jar'))
+    modCompileOnly fileTree(dir: rootProject.file('../../../external_sources/jars/quickbench'), include: 'quickbench-4.4.2+mc.1.21.jar')
+    modCompileOnly fileTree(dir: file('local-mod-jars'), include: 'quickbench-*.jar')
 
     modApi "org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}"
     modApi "org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}"

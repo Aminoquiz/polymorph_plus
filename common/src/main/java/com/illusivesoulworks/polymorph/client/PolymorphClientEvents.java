@@ -17,6 +17,7 @@
 
 package com.illusivesoulworks.polymorph.client;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.api.PolymorphApi;
 import com.illusivesoulworks.polymorph.api.client.base.ITickingRecipesWidget;
 import com.illusivesoulworks.polymorph.common.priority.RecipePriority;
@@ -29,10 +30,8 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 public class PolymorphClientEvents {
 
   /**
-   * Uploads the player's source-preference list on join. Conflict resolution runs
-   * server-side, so the server needs the list before the first crafting grid is touched.
-   * Skipped entirely when the player has no preferences, which keeps vanilla-ish setups
-   * off the wire.
+   * Uploads the player's preference lists on join, since the server resolves conflicts. Sends
+   * nothing when the player has no preferences.
    */
   public static void syncPriority() {
     List<String> namespaces = PolymorphClientConfig.getPriorityNamespaces();
@@ -44,12 +43,12 @@ public class PolymorphClientEvents {
   }
 
   /**
-   * The pack list is pushed by the server on join, but a server without polymorph_plus sends
-   * nothing at all, so the previous world's list has to be dropped on the way out rather than
-   * waiting to be overwritten.
+   * A server without Polymorph+ sends no pack list on join, so the previous world's list is
+   * cleared on leave.
    */
   public static void clearPackPriority() {
     RecipePriority.setClientPackNamespaces(List.of());
+    PolymorphServerConfig.setClientConflictsOnly(false);
   }
 
   public static void tick() {

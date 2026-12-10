@@ -89,8 +89,7 @@ public class PolymorphCommands {
           Files.write(Paths.get(Services.PLATFORM.getGameDir() + "/logs/polymorph-conflicts.log"),
               output, StandardCharsets.UTF_8);
         } catch (IOException e) {
-          // Through the logger, not stdout: a stack trace on stdout does not make it into the
-          // log file players attach to bug reports.
+          // A stack trace on stdout does not reach the log file players attach to reports.
           PolymorphConstants.LOG.error("Failed to write the recipe conflict report", e);
         }
       }

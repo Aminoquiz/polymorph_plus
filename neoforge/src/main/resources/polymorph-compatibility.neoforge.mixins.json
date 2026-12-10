@@ -6,6 +6,7 @@
     "fastbench.MixinFastBenchUtil",
     "bf_blockpack.MixinWorkbenchMenu",
     "fastsuite.MixinAuxRecipeManager",
+    "integratedterminals.MixinTerminalStorageTabCraftingCommon",
     "roughlyenoughitems.MixinInternalWidgets"
   ],
   "plugin": "com.illusivesoulworks.polymorph.mixin.IntegratedMixinPlugin",

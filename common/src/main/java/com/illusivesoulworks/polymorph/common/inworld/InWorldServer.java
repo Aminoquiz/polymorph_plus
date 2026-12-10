@@ -1,5 +1,6 @@
 package com.illusivesoulworks.polymorph.common.inworld;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.api.PolymorphApi;
 import com.illusivesoulworks.polymorph.api.inworld.Choices;
 import com.illusivesoulworks.polymorph.api.inworld.IChoiceStore;
@@ -42,11 +43,15 @@ public final class InWorldServer {
 
   @Nullable
   public static IInWorldProvider provider(Block block) {
-    return PROVIDERS.get(block);
+    return PolymorphServerConfig.isConflictsOnly() ? null : PROVIDERS.get(block);
   }
 
   @Nullable
   public static ResourceLocation chosen(Level level, BlockPos pos, ResourceLocation key) {
+
+    if (PolymorphServerConfig.isConflictsOnly()) {
+      return null;
+    }
     IInWorldProvider provider = provider(level.getBlockState(pos).getBlock());
     IChoiceStore store = provider == null ? IChoiceStore.LEVEL : provider.store();
     return store.get(level, pos, key);

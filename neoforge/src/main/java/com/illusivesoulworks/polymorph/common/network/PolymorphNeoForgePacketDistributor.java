@@ -17,6 +17,7 @@
 
 package com.illusivesoulworks.polymorph.common.network;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.api.common.base.IPolymorphNetwork;
 import com.illusivesoulworks.polymorph.api.common.base.IRecipePair;
 import com.illusivesoulworks.polymorph.common.network.client.CPacketBlockEntityListener;
@@ -57,16 +58,15 @@ public class PolymorphNeoForgePacketDistributor implements IPolymorphNetwork {
     try {
       PacketDistributor.sendToServer(new CPacketPlayerPriority(namespaces, recipes));
     } catch (Exception e) {
-      // Payloads are registered optional(), so a vanilla or polymorph-less server simply
-      // has no channel for this. Nothing to recover: the player keeps their local list and
-      // conflict resolution falls back to the pack list or first-match.
+      // Payloads are optional, so a server without Polymorph+ has no channel for this. Resolution
+      // falls back to the pack list or first match.
       PolymorphConstants.LOG.debug("Could not send recipe source priority to the server", e);
     }
   }
 
   @Override
   public void sendPackPriorityS2C(ServerPlayer player, List<String> namespaces) {
-    PacketDistributor.sendToPlayer(player, new SPacketPackPriority(namespaces));
+    PacketDistributor.sendToPlayer(player, new SPacketPackPriority(namespaces, PolymorphServerConfig.isConflictsOnly()));
   }
 
   @Override

@@ -7,6 +7,7 @@
 
 package com.illusivesoulworks.polymorph.common.priority;
 
+import com.illusivesoulworks.polymorph.common.PolymorphServerConfig;
 import com.illusivesoulworks.polymorph.PolymorphConstants;
 import com.illusivesoulworks.polymorph.api.PolymorphApi;
 import java.io.BufferedReader;
@@ -26,13 +27,9 @@ import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 
 /**
- * Loads {@code data/polymorph_plus/priority.json} out of the datapack stack.
- *
- * <p>A datapack rather than a config file so the list ships with the modpack, is
- * server-authoritative (no config sync to get wrong) and reloads with {@code /reload}.
- * Several packs may each ship one: the highest-priority pack's order wins, and lower packs
- * append whatever namespaces the winner did not already name. That way a modpack can layer
- * its own preferences on top of a mod's defaults without either side losing entries.
+ * Loads {@code data/polymorph_plus/priority.json} from the datapack stack, so the list ships
+ * with the pack and reloads with {@code /reload}. The highest-priority pack's order wins, and
+ * lower packs append the namespaces it did not name.
  */
 public class PriorityReloadListener extends SimplePreparableReloadListener<List<String>>
     implements IdentifiableResourceReloadListener {
@@ -61,8 +58,7 @@ public class PriorityReloadListener extends SimplePreparableReloadListener<List<
     List<String> merged = new ArrayList<>();
     Set<String> seen = new HashSet<>();
 
-    // getResourceStack is ordered lowest-priority first, so walk it backwards to let the
-    // topmost datapack define the ordering.
+    // getResourceStack lists the lowest-priority pack first.
     for (int i = stack.size() - 1; i >= 0; i--) {
       Resource resource = stack.get(i);
 
@@ -86,13 +82,12 @@ public class PriorityReloadListener extends SimplePreparableReloadListener<List<
   @Override
   protected void apply(@Nonnull List<String> namespaces, @Nonnull ResourceManager resourceManager,
                        @Nonnull ProfilerFiller profiler) {
+    PolymorphServerConfig.load();
     RecipePriority.setPackNamespaces(namespaces);
 
     if (!namespaces.isEmpty()) {
       PolymorphConstants.LOG.info("Recipe source priority: {}", String.join(" > ", namespaces));
     }
-    // A /reload has to reach players who are already connected, otherwise their client keeps
-    // ranking conflicts by the previous list.
     if (server != null) {
 
       for (ServerPlayer player : server.getPlayerList().getPlayers()) {

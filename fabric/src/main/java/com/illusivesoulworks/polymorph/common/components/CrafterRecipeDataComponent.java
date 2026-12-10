@@ -1,8 +1,7 @@
 /*
- * Polymorph+ fills an upstream gap: upstream's PolymorphFabricComponents
- * registers FurnaceBlockEntity but not CrafterBlockEntity, so on Fabric the
- * Crafter selector never surfaces. This CCA component mirrors the NeoForge
- * attachment path used by CrafterRecipeData.
+ * Upstream's PolymorphFabricComponents registers FurnaceBlockEntity but not
+ * CrafterBlockEntity. This component gives the crafter the same data on Fabric as the
+ * NeoForge attachment.
  */
 package com.illusivesoulworks.polymorph.common.components;
 

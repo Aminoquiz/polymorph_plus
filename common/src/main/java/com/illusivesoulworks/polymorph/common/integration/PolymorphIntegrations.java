@@ -125,7 +125,8 @@ public class PolymorphIntegrations {
     SOPHISTICATEDCORE("sophisticatedcore", true, Loader.NEOFORGE),
     OVERGEARED("overgeared", true, Loader.NEOFORGE),
     HEPHAESTUS("hephaestus", true, Loader.NEOFORGE),
-    BLOCKPACK("bf_blockpack", true, Loader.NEOFORGE);
+    BLOCKPACK("bf_blockpack", true, Loader.NEOFORGE),
+    INTEGRATEDTERMINALS("integratedterminals", true, Loader.NEOFORGE);
 
     private final String id;
     private final boolean defaultValue;

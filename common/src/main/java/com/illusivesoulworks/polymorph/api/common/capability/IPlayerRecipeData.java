@@ -28,9 +28,8 @@ public interface IPlayerRecipeData extends IRecipeData<Player> {
   AbstractContainerMenu getContainerMenu();
 
   /**
-   * The player's own source-preference list, most preferred first, as uploaded from the
-   * client. Default implementations keep addons that implement this interface source
-   * compatible: without an override the player simply has no preference.
+   * The player's source-preference list, most preferred first, as uploaded from the client.
+   * The default does nothing, so existing implementations still compile.
    */
   default void setPriorityNamespaces(List<String> namespaces) {
   }
@@ -41,8 +40,8 @@ public interface IPlayerRecipeData extends IRecipeData<Player> {
 
   /**
    * The player's per-recipe preference list, most preferred first, as uploaded from the client.
-   * Outranks {@link #getPriorityNamespaces()}: a craft has one outcome, so a namespace rule
-   * cannot decide between candidates that share a namespace.
+   * Outranks {@link #getPriorityNamespaces()}, which cannot decide between candidates from one
+   * namespace.
    */
   default void setPriorityRecipes(List<String> recipes) {
   }

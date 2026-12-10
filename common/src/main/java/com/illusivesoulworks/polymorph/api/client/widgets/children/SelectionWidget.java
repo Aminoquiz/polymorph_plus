@@ -181,9 +181,8 @@ public class SelectionWidget implements Renderable, GuiEventListener {
   }
 
   /**
-   * The star means one thing only: this recipe is a favourite. The namespace and pack lists
-   * are deliberately not mirrored here, since they rank below the player's remembered click
-   * and marking them would promise a win the resolution does not give them.
+   * The star marks favourites only. The namespace and pack lists rank below the player's last
+   * click, so a star on them would promise a win they do not get.
    */
   private static int preferenceRank(ResourceLocation id) {
     return PolymorphClientConfig.recipeRankOf(id.toString());
@@ -264,9 +263,8 @@ public class SelectionWidget implements Renderable, GuiEventListener {
   }
 
   /**
-   * Scrolls the visible row so that {@code resourceLocation} is on screen. Used by the
-   * shift+scroll cycling on the output slot: the selection can move to an entry that is
-   * currently paged out, and a pinned selector must follow it instead of going stale.
+   * Scrolls the visible row so that {@code resourceLocation} is on screen. Shift+scroll cycling
+   * can select an entry that is paged out.
    */
   public void scrollIntoView(ResourceLocation resourceLocation) {
     if (!this.canScroll()) {
@@ -302,9 +300,7 @@ public class SelectionWidget implements Renderable, GuiEventListener {
   }
 
   /**
-   * The recipe the last accepted click landed on. The select callback is fired from inside
-   * this widget, so callers that need to know what was picked (shift-click to remember a
-   * source preference) read it back from here instead of duplicating the hit test.
+   * The recipe the last accepted click landed on.
    */
   public ResourceLocation getLastSelected() {
     return this.lastSelected;

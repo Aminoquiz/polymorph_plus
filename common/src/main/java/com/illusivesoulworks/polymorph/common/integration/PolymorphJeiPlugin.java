@@ -11,8 +11,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 /**
- * From upstream Polymorph (illusivesoulworks/polymorph#338, by mezz): selects the recipe JEI just
- * filled through JEI's public transfer listener instead of mixins into JEI internals.
+ * Based on upstream Polymorph's JEI plugin by mezz: selects the recipe JEI just filled through
+ * JEI's public transfer listener.
  */
 @JeiPlugin
 public final class PolymorphJeiPlugin implements IModPlugin {
