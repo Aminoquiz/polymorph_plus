@@ -42,6 +42,13 @@ public class PolymorphRecipeManager implements IPolymorphRecipeManager {
     if (recipeData != null) {
       return Optional.ofNullable(recipeData.getRecipe(type, inventory, level, recipes));
     }
-    return level.getRecipeManager().getRecipesFor(type, inventory, level).stream().findFirst();
+    if (!PolymorphServerConfig.isConflictsOnly(level.isClientSide())) {
+      return level.getRecipeManager().getRecipesFor(type, inventory, level).stream().findFirst();
+    }
+    // The caller's list comes from vanilla's own lookup (smithing takes its first entry).
+    if (!recipes.isEmpty()) {
+      return Optional.of(recipes.get(0));
+    }
+    return level.getRecipeManager().getRecipeFor(type, inventory, level);
   }
 }

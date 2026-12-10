@@ -14,12 +14,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 
 /**
- * MC 26.1 fork. The 1.21.1 source compared via {@code Ingredient.getItems(): ItemStack[]}
- * and {@code ItemStack.matches} (data-component-aware). On 26.x ingredients no longer
- * expose generated example stacks — {@link Ingredient#items()} now returns a
- * {@code Stream<Holder<Item>>} of the matchable items, and data-component matching is
- * separate from the ingredient predicate. Two ingredients are treated as overlapping if
- * they share at least one accepted {@link Item}.
+ * On 26.x, {@link Ingredient#items()} returns the accepted items rather than example stacks,
+ * so two ingredients overlap when they share at least one {@link Item}.
  */
 public class IngredientWrapper {
 

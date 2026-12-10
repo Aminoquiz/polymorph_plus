@@ -20,6 +20,7 @@ package com.illusivesoulworks.polymorph.platform;
 import com.illusivesoulworks.polymorph.common.integration.AbstractCompatibilityModule;
 import com.illusivesoulworks.polymorph.common.integration.PolymorphIntegrations;
 import com.illusivesoulworks.polymorph.common.integration.craftingslots.CraftingSlotsModule;
+import com.illusivesoulworks.polymorph.common.integration.integratedterminals.IntegratedTerminalsModule;
 import com.illusivesoulworks.polymorph.common.integration.sophisticatedcore.SophisticatedCoreModule;
 import com.illusivesoulworks.polymorph.common.integration.toms_storage.TomsStorageModule;
 import com.illusivesoulworks.polymorph.common.integration.travelersbackpack.TravelersBackpackModule;
@@ -39,6 +40,8 @@ public class NeoForgeIntegrationPlatform implements IIntegrationPlatform {
         () -> TravelersBackpackModule::new);
     modules.put(PolymorphIntegrations.Mod.SOPHISTICATEDCORE.getId(),
         () -> SophisticatedCoreModule::new);
+    modules.put(PolymorphIntegrations.Mod.INTEGRATEDTERMINALS.getId(),
+        () -> IntegratedTerminalsModule::new);
     return modules;
   }
 }

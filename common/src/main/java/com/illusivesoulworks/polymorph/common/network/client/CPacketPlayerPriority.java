@@ -19,17 +19,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Uploads the player's preference lists so conflict resolution can consult them server-side,
- * where the recipe choice is actually made.
- *
- * <p>Two lists, both most-preferred first. {@code recipes} holds recipe ids and is what
- * shift-clicking an output writes: a craft yields one outcome, so a per-mod rule cannot settle
- * a conflict whose candidates share a mod. {@code namespaces} stays as a coarser hand-edited
- * fallback for blanket "this mod over that one" rules.
- *
- * <p>Sent once on join and again on every change. Both stay client-side files so they follow
- * the player between servers; the server only keeps an in-memory copy for the session. Bounded
- * on both ends since this is client-supplied input.
+ * The player's preference lists, most preferred first, sent on join and on every change.
+ * {@code recipes} holds the recipe ids written by shift-clicking an output and outranks
+ * {@code namespaces}. Both lists are bounded on both ends, since the client supplies them.
  */
 public record CPacketPlayerPriority(List<String> namespaces,
                                     List<String> recipes) implements CustomPacketPayload {

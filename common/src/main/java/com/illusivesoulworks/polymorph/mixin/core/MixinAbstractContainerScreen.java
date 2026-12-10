@@ -13,9 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractContainerScreen.class)
 public class MixinAbstractContainerScreen {
 
-  // The loaders' after-render hooks run once the tooltip stratum is already laid down, which
-  // put the selector on top of every tooltip. Here it lands above the GUI contents and below
-  // the carried item and the tooltips.
+  // The loaders' after-render hooks run after the tooltips, which put the selector over them.
+  // Here it draws above the GUI contents and below the carried item and the tooltips.
   @Inject(
       at = @At(
           value = "INVOKE",

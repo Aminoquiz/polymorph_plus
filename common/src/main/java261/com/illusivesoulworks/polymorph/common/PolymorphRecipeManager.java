@@ -26,12 +26,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-/**
- * MC 26.1 fork. {@code Level.getRecipeManager()} gone — route through
- * {@code ServerLevel.recipeAccess()} server-side, or {@code MinecraftServer.getRecipeManager()}
- * on integrated SP. {@code RecipeManager.getRecipesFor(type,input,level)} renamed to
- * {@code getRecipeFor(...)} and now returns {@code Optional<RecipeHolder<T>>} directly.
- */
 public class PolymorphRecipeManager implements IPolymorphRecipeManager {
 
   public <I extends RecipeInput, T extends Recipe<I>> Optional<RecipeHolder<T>> getPlayerRecipe(
@@ -57,6 +51,10 @@ public class PolymorphRecipeManager implements IPolymorphRecipeManager {
 
     if (recipeData != null) {
       return Optional.ofNullable(recipeData.getRecipe(type, inventory, level, recipes));
+    }
+    // The caller's list comes from vanilla's own lookup.
+    if (!recipes.isEmpty() && PolymorphServerConfig.isConflictsOnly(level.isClientSide())) {
+      return Optional.of(recipes.get(0));
     }
     RecipeManager rm = serverRecipeManager(level);
     return rm != null ? rm.getRecipeFor(type, inventory, level) : Optional.empty();

@@ -59,8 +59,8 @@ public final class PolymorphClientConfig {
 
   /**
    * Shift+scroll over the output slot cycles the conflicting recipes without opening the
-   * selector. Opt-out rather than opt-in: it only fires with shift held AND the pointer on
-   * the result slot, so it cannot shadow vanilla or inventory-mod scroll handling.
+   * selector. On by default: it needs shift held and the pointer on the result slot, so other
+   * scroll handlers never see a conflict.
    */
   public static boolean isScrollCycle() {
     if (scrollCycle == null) {
@@ -75,10 +75,9 @@ public final class PolymorphClientConfig {
   }
 
   /**
-   * Per-player source preference, in order. Written by shift-clicking an output in the
-   * selector ("always prefer this mod"), and plain enough to hand-edit for anyone who
-   * would rather type it. Consulted only where no explicit per-conflict choice exists,
-   * and it outranks the pack-shipped list.
+   * The player's source preference, in order. Shift-clicking an output in the selector writes
+   * it; it can also be edited by hand. Used only where the player made no choice for the
+   * conflict, and it outranks the pack list.
    */
   public static List<String> getPriorityNamespaces() {
     if (priorityNamespaces == null) {
@@ -122,11 +121,8 @@ public final class PolymorphClientConfig {
   }
 
   /**
-   * Recipes the player has explicitly asked to win, most recent first. A craft produces one
-   * outcome, so a per-mod preference cannot settle a conflict where several candidates come
-   * from the same mod: this list is what shift-clicking writes, and it outranks
-   * {@link #getPriorityNamespaces()}, which stays hand-editable for blanket "this mod over
-   * that one" rules.
+   * Recipes the player shift-clicked, most recent first. Outranks
+   * {@link #getPriorityNamespaces()}, which cannot decide between candidates from one mod.
    */
   public static List<String> getPriorityRecipes() {
     if (priorityRecipes == null) {
@@ -167,10 +163,8 @@ public final class PolymorphClientConfig {
 
 
   /**
-   * Position of a namespace in the preference list, or {@link Integer#MAX_VALUE} when it is
-   * absent. Lower wins. The selector uses this to mark which candidate the player has taught
-   * Polymorph to prefer, so the choice is visible in the GUI instead of only in a message
-   * that the open inventory covers up.
+   * Position of a namespace in the preference list, or {@link Integer#MAX_VALUE} when absent.
+   * Lower wins.
    */
   public static int rankOf(String namespace) {
     if (priorityNamespaces == null) {
@@ -181,8 +175,8 @@ public final class PolymorphClientConfig {
   }
 
   /**
-   * Hand-edited shift of the selector button (and the list it opens) from where each screen
-   * places it, for inventory mods that draw over that spot (Inventorio).
+   * Shift of the selector button and its list from where each screen places it, for inventory
+   * mods that draw over that spot (Inventorio).
    */
   public static int getButtonOffsetX() {
     if (buttonOffsetX == null) {

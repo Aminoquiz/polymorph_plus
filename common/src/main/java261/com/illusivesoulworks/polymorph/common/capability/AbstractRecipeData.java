@@ -37,16 +37,8 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * MC 26.1 fork. Key API shifts threaded through this class:
- * <ul>
- *   <li>{@code Level.getRecipeManager()} gone — server-side use
- *       {@code level.getServer().getRecipeManager()}.</li>
- *   <li>{@code RecipeHolder.id()} now returns {@code ResourceKey<Recipe<?>>};
- *       persisted state still stores the {@link Identifier} (string form).</li>
- *   <li>{@code Recipe#assemble} is single-arg ({@code RecipeInput}) — registry
- *       access is no longer threaded through.</li>
- *   <li>{@code CompoundTag.getString} returns {@code Optional<String>}.</li>
- * </ul>
+ * On 26.x, {@code RecipeHolder.id()} returns a {@code ResourceKey<Recipe<?>>}; the saved state
+ * still stores the {@link Identifier}.
  */
 public abstract class AbstractRecipeData<E> implements IRecipeData<E> {
 
@@ -56,11 +48,9 @@ public abstract class AbstractRecipeData<E> implements IRecipeData<E> {
   private final Map<UUID, ServerPlayer> listeners;
   private static final int MAX_SENT_CANDIDATES = 15;
 
-  // Three distinct things that used to share one field, which is why a favourite could be
-  // permanently shadowed by a later click:
-  //   selectedRecipe / selectedRecipeId - what resolution landed on, for display and sync
-  //   chosenRecipeId                    - the last deliberate pick, persisted to NBT
-  // plus, for players only, a session choice that lives as long as the open menu.
+  // selectedRecipe and selectedRecipeId hold what resolution landed on, for display and sync.
+  // chosenRecipeId holds the last pick the player made and is saved. Players also have a
+  // session choice that lasts as long as the open menu.
   private RecipeHolder<?> selectedRecipe;
   private Identifier selectedRecipeId;
   private Identifier chosenRecipeId;
@@ -128,11 +118,8 @@ public abstract class AbstractRecipeData<E> implements IRecipeData<E> {
       candidates.add(new RecipePair(id, output));
     }
 
-    // Precedence, strongest first. The session choice is what the player clicked in the menu
-    // that is open right now, so it always shows. Below it the favourite wins over the last
-    // remembered click: that is the whole point of marking one, it has to come back after the
-    // GUI is closed. The remembered click is still there for anyone who never marks anything,
-    // which is upstream's behaviour.
+    // Precedence, strongest first: the choice made in the open menu, the favourite, the last
+    // remembered click (upstream's behaviour).
     RecipeHolder<T> selected = sessionMatch != null ? sessionMatch
         : favourite != null ? favourite
             : chosenMatch != null ? chosenMatch
@@ -143,9 +130,8 @@ public abstract class AbstractRecipeData<E> implements IRecipeData<E> {
   }
 
   /**
-   * Upstream caps what is sent to the client. The resolved recipe is force-included, otherwise
-   * a conflict with more candidates than the cap could resolve to something the selector cannot
-   * even show.
+   * Caps what is sent to the client, as upstream does, but always keeps the resolved recipe so
+   * the selector can show it.
    */
   private static SortedSet<IRecipePair> trim(List<IRecipePair> candidates, Identifier selected) {
     SortedSet<IRecipePair> out = new TreeSet<>();
@@ -162,9 +148,8 @@ public abstract class AbstractRecipeData<E> implements IRecipeData<E> {
   }
 
   /**
-   * The recipe the player picked in the menu they currently have open, if any. Lives only as
-   * long as that menu: a deliberate one-off override should not outlive the screen it was made
-   * on, or it would shadow the favourite forever.
+   * The recipe the player picked in the menu they have open, if any. It ends with that menu so
+   * it cannot shadow the favourite.
    */
   protected Identifier getSessionChoice() {
     return null;
@@ -212,8 +197,8 @@ public abstract class AbstractRecipeData<E> implements IRecipeData<E> {
   }
 
   /**
-   * Records a deliberate pick, as opposed to {@link #setSelectedRecipeId} which only mirrors
-   * what resolution landed on. This is the value that survives to NBT.
+   * Records a pick the player made, unlike {@link #setSelectedRecipeId}, which mirrors the
+   * resolved recipe. Only this value is saved.
    */
   @Override
   public void chooseRecipe(Identifier id) {

@@ -71,6 +71,8 @@ dependencies {
     }
 
     compileOnly fileTree(dir: rootProject.file('../../../external_sources/jars'), include: ["rei/RoughlyEnoughItems-21.11.*.jar"])
+    compileOnly fileTree(rootProject.file('../../../external_sources/jars/integratedterminals/1.21.11')) { include '*.jar' }
+    compileOnly fileTree(dir: file('local-mod-jars/integratedterminals'), include: '*.jar')
     // EMI 1.21.11 / FastWorkbench 1.21.11 not yet wired.
     // compileOnly "dev.shadowsoffire:FastWorkbench:${fastworkbench_version}"
     // compileOnly "dev.emi:emi-xplat-mojmap:${emi_version}"
