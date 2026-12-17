@@ -31,8 +31,8 @@ neoForge {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
-// FastWorkbench has no maven publication for 26.x, so its mixin only compiles when the jar sits
-// in the local_mod_jars folder. The legacy FastBenchModule is not needed on 10.x: the grid update
+// FastWorkbench has no maven publication for 26.x: its jar must sit in external_sources or
+// local_mod_jars, or the build stops. The legacy FastBenchModule is not needed on 10.x: the grid update
 // runs within a tick of a selection and resolves through the mixin.
 def localModJars = file(project.findProperty('local_mod_jars') ?: 'local-mod-jars')
 def hasFastWorkbench = !fileTree(dir: rootProject.file('../../../external_sources/jars/fastworkbench'), include: ['FastWorkbench-26.1.2-*.jar']).isEmpty() ||
@@ -40,10 +40,10 @@ def hasFastWorkbench = !fileTree(dir: rootProject.file('../../../external_source
 
 sourceSets.main.java {
     exclude 'com/illusivesoulworks/polymorph/common/integration/fastbench/**'
+}
 
-    if (!hasFastWorkbench) {
-        exclude 'com/illusivesoulworks/polymorph/mixin/integration/fastbench/**'
-    }
+if (!hasFastWorkbench) {
+    throw new GradleException('FastWorkbench-26.1.2-*.jar not found in external_sources/jars/fastworkbench or local-mod-jars')
 }
 
 // AccessTransformer auto-pickup (FML hardcodes this path).
