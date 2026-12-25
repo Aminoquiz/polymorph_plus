@@ -121,6 +121,7 @@ public class PolymorphIntegrations {
     CRAFTINGSTATION("craftingstation", true, Loader.NEOFORGE),
     IRONFURNACES("ironfurnaces", true, Loader.NEOFORGE),
     BETTERFURNACES("betterfurnacesreforged", true, Loader.FABRIC, Loader.NEOFORGE),
+    THAUMATURGE("thaumaturge", true, Loader.NEOFORGE),
     TOMS_STORAGE("toms_storage", true, Loader.FABRIC, Loader.NEOFORGE),
     SOPHISTICATEDCORE("sophisticatedcore", true, Loader.NEOFORGE),
     OVERGEARED("overgeared", true, Loader.NEOFORGE),

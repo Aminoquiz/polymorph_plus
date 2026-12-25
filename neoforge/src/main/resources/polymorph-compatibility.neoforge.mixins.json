@@ -7,7 +7,8 @@
     "bf_blockpack.MixinWorkbenchMenu",
     "fastsuite.MixinAuxRecipeManager",
     "integratedterminals.MixinTerminalStorageTabCraftingCommon",
-    "roughlyenoughitems.MixinInternalWidgets"
+    "roughlyenoughitems.MixinInternalWidgets",
+    "thaumaturge.MixinMenuArcaneWorkbench"
   ],
   "plugin": "com.illusivesoulworks.polymorph.mixin.IntegratedMixinPlugin",
   "minVersion": "0.8"
