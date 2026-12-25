@@ -120,6 +120,7 @@ public class PolymorphIntegrations {
     INVCRAFTING("invcrafting", true, Loader.NEOFORGE),
     IRONFURNACES("ironfurnaces", true, Loader.NEOFORGE),
     SOPHISTICATEDCORE("sophisticatedcore", true, Loader.NEOFORGE),
+    THAUMATURGE("thaumaturge", true, Loader.NEOFORGE),
     TOMS_STORAGE("toms_storage", true, Loader.FABRIC, Loader.NEOFORGE),
     TRAVELERSBACKPACK("travelersbackpack", true, Loader.FABRIC, Loader.NEOFORGE),
     INTEGRATEDTERMINALS("integratedterminals", true, Loader.NEOFORGE);

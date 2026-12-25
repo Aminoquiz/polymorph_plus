@@ -24,6 +24,7 @@ import com.illusivesoulworks.polymorph.common.integration.integratedterminals.In
 import com.illusivesoulworks.polymorph.common.integration.craftingstation.CraftingStationModule;
 import com.illusivesoulworks.polymorph.common.integration.fastfurnace.FastFurnaceModule;
 import com.illusivesoulworks.polymorph.common.integration.sophisticatedcore.SophisticatedCoreModule;
+import com.illusivesoulworks.polymorph.common.integration.thaumaturge.ThaumaturgeModule;
 import com.illusivesoulworks.polymorph.common.integration.toms_storage.TomsStorageModule;
 import com.illusivesoulworks.polymorph.common.integration.travelersbackpack.TravelersBackpackModule;
 import com.illusivesoulworks.polymorph.common.integration.storagenetwork.StorageNetworkModule;
@@ -54,6 +55,7 @@ public class NeoForgeIntegrationPlatform implements IIntegrationPlatform {
         () -> SophisticatedCoreModule::new);
     modules.put(PolymorphIntegrations.Mod.INTEGRATEDTERMINALS.getId(),
         () -> IntegratedTerminalsModule::new);
+    modules.put(PolymorphIntegrations.Mod.THAUMATURGE.getId(), () -> ThaumaturgeModule::new);
     return modules;
   }
 }
